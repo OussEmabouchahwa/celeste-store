@@ -10,7 +10,7 @@ export const packs: Pack[] = [
     photoAlt: "Femme appliquant une crème hydratante sur sa joue",
     short: "Nettoyer, puis hydrater : la routine visage en deux gestes.",
     description:
-      "La routine essentielle pour peau mixte à grasse : le Gel Nettoyant Visage 200 ml purifie en douceur à pH 5,5, puis la Crème Hydratante Visage 60 ml nourrit et équilibre la peau au quotidien.",
+      "La routine essentielle pour peau mixte à grasse : le Gel Nettoyant Visage 200 ml purifie en douceur à pH 5,5, puis la Crème Hydratante Visage 50 ml nourrit et équilibre la peau au quotidien.",
   },
   {
     slug: "duo-cheveux",

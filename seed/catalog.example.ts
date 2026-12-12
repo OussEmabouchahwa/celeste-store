@@ -5,7 +5,7 @@ export const products: Product[] = [
   { slug: "gel-nettoyant", name: "Gel Nettoyant Visage", category: "visage", size: "200 ml", price: 27, image: "gel-nettoyant",
     tag: "Peau mixte à grasse", short: "Purifie et matifie la peau mixte à grasse, en douceur.",
     points: ["pH physiologique 5,5", "À l'acide lactique", "Sans sulfate ni paraben"] },
-  { slug: "creme-hydratante", name: "Crème Hydratante Visage", category: "visage", size: "60 ml", price: 23, image: "creme-hydratante",
+  { slug: "creme-hydratante", name: "Crème Hydratante Visage", category: "visage", size: "50 ml", price: 23, image: "creme-hydratante",
     tag: "Soin quotidien", short: "Hydrate et nourrit la peau mixte à grasse au quotidien.",
     points: ["Vitamines E et B3", "Riche en glycérine", "Pour peau mixte à grasse"] },
   { slug: "serum-lissant", name: "Sérum Lissant", category: "cheveux", size: "60 ml", price: 22, image: "serum-lissant",
