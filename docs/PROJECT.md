@@ -19,7 +19,7 @@ Prices are proposals agreed with the owner; keep them in data so they are easy t
 | slug | name | category | size | price (TND) | short description | allowed points |
 |---|---|---|---|---|---|---|
 | gel-nettoyant | Gel Nettoyant Visage | visage | 200 ml | 27 | Purifie et matifie la peau mixte à grasse, en douceur. | pH physiologique 5,5 · À l'acide lactique · Sans sulfate ni paraben |
-| creme-hydratante | Crème Hydratante Visage | visage | 50 ml | 23 | Hydrate et nourrit la peau mixte à grasse au quotidien. | Vitamines E et B3 · Riche en glycérine · Pour peau mixte à grasse |
+| creme-hydratante | Crème Hydratante Visage | visage | 60 ml | 23 | Hydrate et nourrit la peau mixte à grasse au quotidien. | Vitamines E et B3 · Riche en glycérine · Pour peau mixte à grasse |
 | serum-lissant | Sérum Lissant | cheveux | 60 ml | 22 | Lisse, fait briller et protège la fibre de la chaleur. | À la vitamine E · Protection thermique · Tous types de cheveux · Sans rinçage |
 | creme-coiffante | Crème Coiffante | cheveux | 150 ml | 22 | Coiffe avec une tenue naturelle et calme les frisottis. | Tenue naturelle · Anti-frisottis · Souplesse et brillance |
 | shampooing-curly | Shampooing Curly | boucles | 360 ml `TODO(owner)` | 20 | Nettoie en douceur, hydrate et facilite le démêlage. | Redessine les boucles · Démêlage facilité · Sans sulfate ni paraben |

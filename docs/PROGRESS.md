@@ -52,3 +52,4 @@ Tick tasks in order. After each task add one line to the Log. Any agent can cont
 - 2026-12-12 · Claude Code · Hero portrait recentred on the face (object-position 33%). Next: real-device check, Lighthouse.
 - 2026-12-12 · Claude Code · Owner price change: Crème Hydratante Visage 27 → 23 DT (data, docs, OG image). Pack Soin Visage stays 45 DT, savings now 5 DT. Question for the owner: the tube label says 60 ml, the site says 50 ml.
 - 2026-12-12 · Claude Code · Owner price change: Shampooing Curly 17 → 20 DT, Spray Curly 19 → 18 DT (data, docs, OG images; home OG now "Dès 18 DT"). Pack Boucles stays 49 DT, savings now 13 DT (−21 %).
+- 2026-12-12 · Claude Code · Owner confirmed Crème Hydratante Visage is 60 ml (was 50 ml): data, docs, OG image.

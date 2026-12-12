@@ -28,7 +28,7 @@ export const products: Product[] = [
     slug: "creme-hydratante",
     name: "Crème Hydratante Visage",
     category: "visage",
-    size: "50 ml",
+    size: "60 ml",
     price: 23,
     image: "creme-hydratante",
     tag: "Soin quotidien",
