@@ -1,0 +1,148 @@
+---
+// Renders the dark navy hero section with headline, value proposition, CTAs, dynamic catalog facts, and 3D Orbit.
+import { getPacks, getPackOldPrice, getProducts } from "../../lib/catalog";
+import { withBase } from "../../lib/format";
+import Leaf from "../ui/Leaf.astro";
+import Orbit from "./Orbit.astro";
+
+const products = getProducts();
+const packs = getPacks();
+const bestPack = packs.reduce((best, cur) => {
+  const bestPct = (getPackOldPrice(best) - best.price) / getPackOldPrice(best);
+  const curPct = (getPackOldPrice(cur) - cur.price) / getPackOldPrice(cur);
+  return curPct > bestPct ? cur : best;
+}, packs[0]);
+const bestPct = Math.round(
+  ((getPackOldPrice(bestPack) - bestPack.price) / getPackOldPrice(bestPack)) *
+    100,
+);
+---
+
+<section class="hero" id="accueil">
+  <Leaf
+    variant="sprig"
+    style="left:-270px;bottom:-280px;width:300px;height:380px;transform:rotate(48deg);opacity:.9"
+  />
+  <Leaf
+    variant="sprig"
+    class="hide-m"
+    style="right:-40px;top:20px;width:220px;height:280px;transform:rotate(-140deg) scaleX(-1);opacity:.85"
+  />
+
+  <div class="wrap">
+    <div>
+      <h1>Des soins professionnels, fabriqués par la marque.</h1>
+      <p class="lead">
+        Visage, cheveux et boucles. Choisissez vos produits, laissez votre
+        adresse, et confirmez votre commande sur WhatsApp. Vous payez à la
+        livraison.
+      </p>
+      <div class="cta">
+        <a class="btn btn-turq" href="#produits">Voir les produits</a>
+        <a class="btn btn-ghost" href={withBase("/packs")}
+          >Découvrir les packs</a
+        >
+      </div>
+      <div class="facts">
+        <div>
+          <b>{products.length}</b>soins visage et cheveux
+        </div>
+        <div>
+          <b>{packs.length}</b>packs routine
+        </div>
+        <div>
+          <b><em>−{bestPct} %</em></b>avec le {bestPack.name}
+        </div>
+      </div>
+    </div>
+
+    <Orbit products={products} />
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    background: radial-gradient(
+      120% 90% at 78% 40%,
+      #17406f 0%,
+      var(--navy) 42%,
+      var(--deep) 100%
+    );
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .hero .wrap {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: 24px;
+    min-height: min(86vh, 760px);
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .hero h1 {
+    max-width: 12ch;
+  }
+
+  .hero .lead {
+    margin-top: 22px;
+    font-size: 17.5px;
+    color: var(--muted-dark);
+    max-width: 44ch;
+  }
+
+  .hero .cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+
+  .facts {
+    display: flex;
+    gap: 28px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    color: var(--muted-dark);
+    font-size: 14.5px;
+  }
+
+  .facts b {
+    display: block;
+    font: 600 30px/1 var(--font-display);
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .facts b em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  @media (max-width: 900px) {
+    .hero .wrap {
+      grid-template-columns: 1fr;
+      min-height: 0;
+      padding-top: 36px;
+    }
+
+    .hero h1 {
+      max-width: none;
+    }
+
+    .facts {
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .facts {
+      display: none;
+    }
+  }
+</style>

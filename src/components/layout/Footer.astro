@@ -1,0 +1,100 @@
+---
+// Renders the global footer with BrandLogo, catalog/info links, contact info, and social links from site.ts.
+import { site } from "../../data/site";
+import { withBase } from "../../lib/format";
+import BrandLogo from "./BrandLogo.astro";
+import SocialLinks from "./SocialLinks.astro";
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap">
+    <div>
+      <BrandLogo dark={true} />
+      <p>
+        Soins visage et cheveux, fabriqués et vendus directement par la marque.
+      </p>
+    </div>
+
+    <ul>
+      <li><a href={withBase("/produits")}>Tous les produits</a></li>
+      <li><a href={withBase("/packs")}>Packs routine</a></li>
+      <li>
+        <a href={withBase("/livraison-paiement")}>Livraison et paiement</a>
+      </li>
+      <li><a href={withBase("/a-propos")}>À propos de la marque</a></li>
+    </ul>
+
+    <ul>
+      <li>Livraison partout en Tunisie</li>
+      <li>Paiement à la livraison</li>
+      {
+        site.phone && (
+          <li>
+            <a href={`tel:+${site.whatsapp || site.phone.replace(/\D/g, "")}`}>
+              {site.phone}
+            </a>
+          </li>
+        )
+      }
+      {
+        site.email && (
+          <li>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+        )
+      }
+      {site.city && <li>{site.city}</li>}
+      <li><a href={withBase("/contact")}>Contact</a></li>
+      <li class="fsoc"><SocialLinks variant="footer" /></li>
+    </ul>
+
+    <div class="legal">
+      <span>© {year} {site.name}</span>
+      <a href={withBase("/mentions-legales")}>Mentions légales</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--deep);
+    color: var(--muted-dark);
+    padding: 56px 0 40px;
+  }
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  footer p {
+    max-width: 36ch;
+    margin-top: 14px;
+    font-size: 15px;
+  }
+  footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    font-size: 15px;
+  }
+  footer a {
+    color: #fff;
+    text-underline-offset: 3px;
+  }
+  footer .legal {
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 20px;
+    font-size: 13.5px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+</style>

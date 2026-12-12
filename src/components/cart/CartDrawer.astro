@@ -1,0 +1,48 @@
+---
+// Renders the slide-over cart drawer shell with accessible dialog semantics and WhatsApp order form.
+import { governorates } from "../../data/governorates";
+import { site } from "../../data/site";
+import { formatPrice, withBase } from "../../lib/format";
+import "./cart-drawer.css";
+import "./order-form.css";
+
+const deliveryText =
+  site.deliveryFee === null
+    ? "confirmée sur WhatsApp"
+    : formatPrice(site.deliveryFee);
+---
+
+<div
+  class="drawer"
+  id="drawer"
+  aria-hidden="true"
+  data-whatsapp={site.whatsapp}
+  data-delivery={deliveryText}
+  data-products-url={withBase("/produits")}
+  data-governorates={JSON.stringify(governorates)}
+>
+  <div class="shade" data-close></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="dt">
+    <div class="ph">
+      <h2 id="dt">Votre commande</h2>
+      <button class="x" type="button" data-close aria-label="Fermer le panier">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="pb" id="pb"></div>
+    <div class="pf" id="pf"></div>
+  </aside>
+</div>
+
+<script>
+  import { initCartDrawer } from "../../scripts/cart-drawer";
+  initCartDrawer();
+</script>

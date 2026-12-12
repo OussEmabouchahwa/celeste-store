@@ -1,0 +1,87 @@
+---
+// Packs index page (/packs) displaying routine bundles with ItemList + BreadcrumbList JSON-LD.
+import PackGrid from "../../components/pack/PackGrid.astro";
+import Breadcrumb from "../../components/ui/Breadcrumb.astro";
+import { site } from "../../data/site";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPacks } from "../../lib/catalog";
+import { absoluteUrl, withBase } from "../../lib/format";
+import { breadcrumbJsonLd, itemListJsonLd } from "../../lib/seo";
+
+const packs = getPacks();
+const siteOrigin = (Astro.site?.toString() || site.url).replace(/\/+$/, "");
+
+const schemas = [
+  itemListJsonLd(
+    packs.map((k) => ({
+      name: k.name,
+      url: absoluteUrl(siteOrigin, withBase(`/packs/${k.slug}`)),
+    })),
+  ),
+  breadcrumbJsonLd(
+    [
+      { name: "Accueil", path: "/" },
+      { name: "Packs", path: "/packs" },
+    ],
+    siteOrigin,
+  ),
+];
+---
+
+<BaseLayout
+  title="Packs routine visage et cheveux"
+  description="Économisez jusqu'à 11 DT avec les packs routine Céleste Professional : Pack Soin Visage, Duo Cheveux et Pack Boucles. Paiement à la livraison en Tunisie."
+  path="/packs"
+  schemas={schemas}
+>
+  <section class="sec packs-page">
+    <div class="wrap">
+      <Breadcrumb
+        items={[
+          { name: "Accueil", path: "/" },
+          { name: "Packs", path: "/packs" },
+        ]}
+      />
+      <div class="head">
+        <h1>Les packs routine</h1>
+        <p class="lead">
+          Les soins complémentaires réunis à un tarif préférentiel par rapport à
+          l’achat à l’unité.
+        </p>
+      </div>
+      <PackGrid packs={packs} />
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initTilt } from "../../scripts/tilt";
+  initTilt();
+</script>
+
+<style>
+  .packs-page {
+    background: var(--navy);
+    color: #fff;
+    padding-top: 36px;
+  }
+
+  .packs-page :global(.bc),
+  .packs-page :global(.bc a) {
+    color: var(--muted-dark);
+  }
+
+  .head {
+    margin: 20px 0 40px;
+  }
+
+  h1 {
+    font-size: clamp(32px, 4.4vw, 52px);
+  }
+
+  .lead {
+    color: var(--muted-dark);
+    max-width: 52ch;
+    margin-top: 12px;
+  }
+</style>

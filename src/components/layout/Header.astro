@@ -1,0 +1,190 @@
+---
+// Renders sticky site header with BrandLogo, desktop navigation, optional WhatsApp button, Cart button, and MobileNav.
+import { site } from "../../data/site";
+import { withBase } from "../../lib/format";
+import BrandLogo from "./BrandLogo.astro";
+import MobileNav from "./MobileNav.astro";
+
+const navItems = [
+  { label: "Visage", href: withBase("/produits?cat=visage") },
+  { label: "Cheveux", href: withBase("/produits?cat=cheveux") },
+  { label: "Boucles", href: withBase("/produits?cat=boucles") },
+  { label: "Packs", href: withBase("/packs") },
+  { label: "Livraison", href: withBase("/livraison-paiement") },
+  { label: "Contact", href: withBase("/contact") },
+];
+---
+
+<header class="top">
+  <div class="wrap">
+    <a
+      class="brand-link"
+      href={withBase("/")}
+      aria-label={`${site.name}, accueil`}
+    >
+      <BrandLogo />
+    </a>
+
+    <nav class="main" aria-label="Navigation principale">
+      {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+
+    <div class="actions">
+      {
+        site.whatsapp && (
+          <a
+            class="wa-head hide-m"
+            href={`https://wa.me/${site.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Contacter Céleste Professional sur WhatsApp"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#i-wa" />
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+        )
+      }
+
+      <button
+        class="cartbtn"
+        id="cartBtn"
+        type="button"
+        aria-label="Ouvrir le panier"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path d="M3 4h2l2.2 11h10.6L20 7H6.2"></path>
+          <circle cx="9" cy="19.5" r="1.5"></circle>
+          <circle cx="17" cy="19.5" r="1.5"></circle>
+        </svg>
+        <span class="lbl">Panier</span>
+        <span class="n" id="cartCount">0</span>
+      </button>
+
+      <MobileNav items={navItems} />
+    </div>
+  </div>
+</header>
+
+<style>
+  header.top {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 72px;
+  }
+  .brand-link {
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  nav.main {
+    display: flex;
+    gap: 2px;
+    margin-left: auto;
+  }
+  nav.main a {
+    padding: 10px 13px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--navy);
+    font-weight: 500;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  nav.main a:hover {
+    background: var(--porc);
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .wa-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .wa-head:hover {
+    border-color: var(--navy);
+    background: var(--porc);
+  }
+  .wa-head svg {
+    width: 18px;
+    height: 18px;
+    color: var(--wa-green);
+  }
+  .cartbtn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 18px 0 14px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 600;
+  }
+  .cartbtn svg {
+    width: 22px;
+    height: 22px;
+  }
+  .cartbtn .n {
+    min-width: 22px;
+    height: 22px;
+    border-radius: 11px;
+    background: var(--turq);
+    color: var(--deep);
+    font-size: 13px;
+    display: grid;
+    place-items: center;
+    padding: 0 6px;
+  }
+  .cartbtn.bump {
+    animation: bump 0.45s;
+  }
+  @keyframes bump {
+    40% {
+      transform: scale(1.12);
+    }
+  }
+  @media (max-width: 900px) {
+    nav.main {
+      display: none;
+    }
+    .actions {
+      margin-left: auto;
+    }
+    .cartbtn .lbl {
+      display: none;
+    }
+    .cartbtn {
+      padding: 0 12px;
+    }
+  }
+</style>

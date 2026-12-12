@@ -1,0 +1,89 @@
+---
+// Home page matching the approved prototype: Hero 3D orbit, product grid with filters, packs bento, how to order, and social feed.
+import Hero from "../components/home/Hero.astro";
+import HowToOrder from "../components/home/HowToOrder.astro";
+import SocialSection from "../components/home/SocialSection.astro";
+import PackGrid from "../components/pack/PackGrid.astro";
+import CategoryFilter from "../components/product/CategoryFilter.astro";
+import ProductGrid from "../components/product/ProductGrid.astro";
+import Leaf from "../components/ui/Leaf.astro";
+import { site } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPacks, getProducts } from "../lib/catalog";
+
+const products = getProducts();
+const packs = getPacks();
+---
+
+<BaseLayout description={site.description} path="/" includeLlmsLink={true}>
+  <Hero />
+
+  <section class="sec" id="produits">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Nos produits</h2>
+          <p>
+            Chaque soin répond à un besoin précis. Touchez un produit pour voir
+            ses détails.
+          </p>
+        </div>
+        <CategoryFilter />
+      </div>
+      <ProductGrid products={products} showPromo={true} />
+    </div>
+  </section>
+
+  <section class="sec packs" id="packs">
+    <Leaf
+      variant="sprig"
+      style="right:-60px;bottom:-40px;width:280px;height:350px;transform:rotate(-24deg);opacity:.7"
+    />
+    <div class="wrap packs-inner">
+      <div class="sec-head">
+        <div>
+          <h2>Les packs routine</h2>
+          <p>
+            Les produits qui vont ensemble, à un prix plus bas que séparément.
+          </p>
+        </div>
+      </div>
+      <PackGrid packs={packs} />
+    </div>
+  </section>
+
+  <HowToOrder />
+  <SocialSection />
+</BaseLayout>
+
+<style>
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .sec-head p {
+    color: var(--muted);
+    max-width: 46ch;
+    margin-top: 12px;
+  }
+
+  .packs {
+    background: var(--navy);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .packs-inner {
+    position: relative;
+  }
+
+  .packs .sec-head p {
+    color: var(--muted-dark);
+  }
+</style>

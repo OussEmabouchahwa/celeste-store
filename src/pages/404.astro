@@ -1,0 +1,71 @@
+---
+// Custom 404 page with noindex meta and direct links back to the store.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/format";
+---
+
+<BaseLayout
+  title="Page introuvable"
+  description="La page demandée n'existe pas sur Céleste Professional."
+  path="/404"
+  noindex={true}
+>
+  <section class="sec notfound">
+    <div class="wrap">
+      <p class="code">404</p>
+      <h1>Cette page est introuvable.</h1>
+      <p class="lead">
+        Le lien a peut-être changé. Retrouvez tous nos soins visage et cheveux
+        depuis l’accueil ou le catalogue.
+      </p>
+      <div class="cta">
+        <a class="btn btn-navy" href={withBase("/")}>Retour à l’accueil</a>
+        <a class="btn btn-outline" href={withBase("/produits")}
+          >Voir les produits</a
+        >
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    text-align: center;
+    padding: 96px 0;
+  }
+  .code {
+    font: 600 56px/1 var(--font-display);
+    color: var(--turq-ink);
+  }
+  h1 {
+    margin-top: 12px;
+    font-size: clamp(30px, 4vw, 46px);
+  }
+  .lead {
+    color: var(--muted);
+    max-width: 46ch;
+    margin: 14px auto 0;
+  }
+  .cta {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .btn-outline:hover {
+    border-color: var(--navy);
+    background: var(--porc);
+  }
+</style>

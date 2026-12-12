@@ -1,0 +1,49 @@
+# Progress
+
+Tick tasks in order. After each task add one line to the Log. Any agent can continue from here.
+
+## Phase 1 — Foundation
+- [x] Create the Astro project in this folder (TypeScript strict, static), add Prettier + prettier-plugin-astro + ESLint, scripts `dev`, `build`, `preview`, `check`.
+- [x] Add `@astrojs/sitemap`, set `site` from `src/data/site.ts`.
+- [x] Self-host fonts with @fontsource (`Outfit` 500/600 for headlines/wordmark, `Inter` 400/500/600/700 for body clarity).
+- [x] `src/styles/tokens.css` + `base.css` from docs/DESIGN.md.
+- [x] `src/data/` (types, products, packs, site, governorates) from docs/PROJECT.md and `seed/site.example.ts`.
+- [x] Move `assets/images/` into `src/assets/images/` and use them through astro:assets.
+
+## Phase 2 — Layout and shared UI
+- [x] `Seo.astro` + `src/lib/seo.ts` (meta, OG, canonical, Organization + WebSite JSON-LD).
+- [x] `BaseLayout.astro`, `TopStrip`, `Header` (nav + cart button + WhatsApp on desktop), `Footer` with `SocialLinks` and contact.
+- [x] `Leaf.astro` SVG sprite and `Drop.astro`.
+
+## Phase 3 — Cart and WhatsApp order
+- [x] `cart-store.ts`, `whatsapp.ts`, `order-form.ts`, `toast.ts` (pure logic first, then DOM).
+- [x] `CartDrawer`, focus trap, Escape, saved form draft.
+- [ ] Manual test of the full order flow in a live browser (see ARCHITECTURE.md quality gates).
+
+## Phase 4 — Pages
+- [x] Home: Hero + Orbit (3D) + arch photo, product grid preview, packs, HowToOrder + WhatsAppPreview, SocialSection.
+- [x] `/produits` with filters, `/produits/[slug]` with gallery, info, usage steps, related, Product + Breadcrumb JSON-LD.
+- [x] `/packs` and `/packs/[slug]`.
+- [x] `/contact`, `/a-propos`, `/livraison-paiement`, `/mentions-legales`, `404`.
+
+## Phase 5 — SEO, AI, performance
+- [x] `robots.txt.ts`, `llms.txt.ts`, sitemap check, OG images (1200×630) for home, products, packs.
+- [ ] Lighthouse mobile ≥ 95 ×4 on home + one product page; fix issues.
+- [ ] Rich Results Test on one product and one pack page.
+- [ ] Test on a small Android screen (320–360 px) and iPhone Safari.
+
+## Phase 6 — Launch
+- [ ] Fill remaining owner data (`email`, `city`, `address`, `hours`, real `domain`, `deliveryFee`, SVG `logo`).
+- [ ] Deploy (GitHub Pages workflow added, or Netlify / Vercel / Cloudflare Pages), connect the domain, submit the sitemap in Search Console.
+
+## Questions for the owner
+- Email, city/address, opening hours (if any).
+- Production domain name (currently placeholder `https://celeste-professional.tn`).
+- Delivery fee and delivery time; return / exchange policy.
+- Real logo (SVG).
+- Shampooing Curly real volume (label shows 360 ml and 6.8 fl oz).
+- Proof for "hypoallergénique" before using it.
+
+## Log
+- 2026-12-12 · Claude (chat) · Kit created: rules, docs, product data, images, working prototype in `reference/prototype/`. Next: Phase 1.
+- 2026-12-12 · Antigravity · Phase 1–4 + Phase 5.1 built: Astro 5 static store, Outfit + Inter self-hosted fonts (switched body text from Figtree to Inter with higher muted contrast per owner feedback), owner WhatsApp/socials from updated prototype in `src/data/site.ts`, 18 static pages + `robots.txt` + `llms.txt` + 1200x630 OG PNGs + Product/Pack/ItemList/Breadcrumb JSON-LD + GitHub Pages deploy workflow. Next: live browser Lighthouse/device checks and GitHub push.

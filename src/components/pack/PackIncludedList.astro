@@ -1,0 +1,93 @@
+---
+// Renders the clickable list of products included inside a pack.
+// Props: items (Product[])
+import { Picture } from "astro:assets";
+import type { Product } from "../../data/types";
+import { formatPrice, withBase } from "../../lib/format";
+import { getProductImage } from "../../lib/images";
+
+interface Props {
+  items: Product[];
+}
+
+const { items } = Astro.props;
+---
+
+<h2 class="subhead">Produits inclus dans ce pack</h2>
+<ul class="included">
+  {
+    items.map((item) => (
+      <li>
+        <a href={withBase(`/produits/${item.slug}`)}>
+          <Picture
+            src={getProductImage(item.image)}
+            formats={["avif", "webp"]}
+            widths={[120]}
+            sizes="56px"
+            alt=""
+            loading="lazy"
+          />
+          <div>
+            <strong>{item.name}</strong>
+            <span>
+              {item.size} · {formatPrice(item.price)} à l’unité
+            </span>
+          </div>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .subhead {
+    font-size: 20px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .included {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .included a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    border: 1.5px solid var(--line);
+    text-decoration: none;
+    color: var(--navy);
+    transition:
+      border-color 0.2s,
+      background 0.2s;
+  }
+
+  .included a:hover {
+    border-color: var(--navy);
+    background: var(--porc);
+  }
+
+  .included :global(img) {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+  }
+
+  .included strong {
+    display: block;
+    font-size: 15.5px;
+  }
+
+  .included span {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+  }
+</style>

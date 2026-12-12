@@ -1,0 +1,43 @@
+---
+// Renders the asymmetric packs bento grid and coming-soon notice.
+// Props: packs (readonly Pack[])
+import { comingSoonNote } from "../../data/products";
+import type { Pack } from "../../data/types";
+import PackCard from "./PackCard.astro";
+
+interface Props {
+  packs: readonly Pack[];
+}
+
+const { packs } = Astro.props;
+---
+
+<div class="pgrid">
+  {packs.map((pack, index) => <PackCard pack={pack} big={index === 0} />)}
+</div>
+<p class="soon"><b>Bientôt :</b> {comingSoonNote}</p>
+
+<style>
+  .pgrid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-rows: auto auto;
+    gap: 24px;
+  }
+
+  .soon {
+    margin-top: 28px;
+    color: var(--muted-dark);
+    font-size: 15px;
+  }
+
+  .soon b {
+    color: #fff;
+  }
+
+  @media (max-width: 900px) {
+    .pgrid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

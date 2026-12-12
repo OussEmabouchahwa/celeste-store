@@ -1,0 +1,193 @@
+---
+// Renders product details: title, size, price, description, allowed points, usage steps, and pack link.
+// Props: product (Product), pack? (Pack), packSavings? (number)
+import type { Pack, Product } from "../../data/types";
+import { categoryLabel } from "../../lib/catalog";
+import { formatPrice, withBase } from "../../lib/format";
+import AddToCart from "../ui/AddToCart.astro";
+
+interface Props {
+  product: Product;
+  pack?: Pack;
+  packSavings?: number;
+}
+
+const { product, pack, packSavings = 0 } = Astro.props;
+---
+
+<div class="info">
+  <p class="eyebrow">{categoryLabel(product.category)} · {product.size}</p>
+  <h1>{product.name}</h1>
+
+  <div class="buy-row">
+    <span class="price">{formatPrice(product.price)}</span>
+    <span class="cod">Paiement à la livraison</span>
+  </div>
+
+  <p class="lead">{product.short}</p>
+  <p class="desc">{product.description}</p>
+
+  <ul class="pts">
+    {product.points.map((pt) => <li>{pt}</li>)}
+  </ul>
+
+  <div class="cta-row">
+    <AddToCart slug={product.slug} label="Ajouter au panier" variant="navy" />
+    <a class="btn-outline" href={withBase("/livraison-paiement")}
+      >Infos livraison</a
+    >
+  </div>
+
+  <section class="usage" aria-labelledby="usage-title">
+    <h2 id="usage-title">Pour qui &amp; comment l’utiliser</h2>
+    <p class="for-who"><strong>Adapté pour :</strong> {product.forWho}</p>
+    <ol>
+      {product.usage.map((step) => <li>{step}</li>)}
+    </ol>
+  </section>
+
+  {
+    pack && (
+      <div class="pack-box">
+        <div>
+          <strong>Inclus dans le {pack.name}</strong>
+          <p>
+            Économisez {formatPrice(packSavings)} avec la routine complète (
+            {formatPrice(pack.price)}).
+          </p>
+        </div>
+        <a class="btn btn-turq" href={withBase(`/packs/${pack.slug}`)}>
+          Voir le pack
+        </a>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .eyebrow {
+    color: var(--turq-ink);
+    font-weight: 600;
+    font-size: 14.5px;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: clamp(32px, 4vw, 48px);
+  }
+  .buy-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .price {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .cod {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .lead {
+    font-size: 17.5px;
+    font-weight: 500;
+    margin-top: 18px;
+  }
+  .desc {
+    color: var(--muted);
+    margin-top: 10px;
+    max-width: 58ch;
+  }
+  .pts {
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .pts li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+  }
+  .pts li::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--turq);
+    flex: none;
+  }
+  .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 26px;
+    flex-wrap: wrap;
+  }
+  .cta-row :global(.add) {
+    margin-left: 0;
+    min-height: 50px;
+    padding: 0 24px;
+    font-size: 16px;
+  }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    min-height: 50px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    text-decoration: none;
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .btn-outline:hover {
+    border-color: var(--navy);
+    background: var(--porc);
+  }
+  .usage {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .usage h2 {
+    font-size: 22px;
+  }
+  .for-who {
+    margin-top: 10px;
+    color: var(--navy);
+    font-size: 15px;
+  }
+  .usage ol {
+    margin: 12px 0 0;
+    padding-left: 20px;
+    color: var(--muted);
+    display: grid;
+    gap: 8px;
+  }
+  .pack-box {
+    margin-top: 24px;
+    padding: 18px 20px;
+    border-radius: 20px;
+    background: var(--navy);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .pack-box p {
+    color: var(--muted-dark);
+    font-size: 14.5px;
+    margin-top: 4px;
+  }
+  .pack-box .btn {
+    min-height: 44px;
+    padding: 0 18px;
+  }
+</style>

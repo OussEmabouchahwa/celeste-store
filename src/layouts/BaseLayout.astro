@@ -1,0 +1,89 @@
+---
+// Renders the shared HTML shell with self-hosted fonts, global styles, Seo, TopStrip, Header, Footer, CartDrawer, Toast, and client catalog JSON.
+// Props: title?, description, path, ogType?, ogImage?, schemas?, includeLlmsLink?, noindex?
+import "@fontsource/outfit/500.css";
+import "@fontsource/outfit/600.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "../styles/tokens.css";
+import "../styles/base.css";
+import { site } from "../data/site";
+import { getPacks, getProducts } from "../lib/catalog";
+import { getOptimizedSrc, getProductImage } from "../lib/images";
+import type { ClientCatalogEntry } from "../scripts/cart-store";
+import CartDrawer from "../components/cart/CartDrawer.astro";
+import Footer from "../components/layout/Footer.astro";
+import Header from "../components/layout/Header.astro";
+import Seo from "../components/layout/Seo.astro";
+import TopStrip from "../components/layout/TopStrip.astro";
+import Leaf from "../components/ui/Leaf.astro";
+import Toast from "../components/ui/Toast.astro";
+
+interface Props {
+  title?: string;
+  description: string;
+  path: string;
+  ogType?: "website" | "product";
+  ogImage?: string;
+  schemas?: Record<string, unknown>[];
+  includeLlmsLink?: boolean;
+  noindex?: boolean;
+}
+
+const props = Astro.props;
+
+const productEntries: ClientCatalogEntry[] = await Promise.all(
+  getProducts().map(async (p) => ({
+    slug: p.slug,
+    name: p.name,
+    size: p.size,
+    price: p.price,
+    image: await getOptimizedSrc(getProductImage(p.image), 240),
+  })),
+);
+
+const packEntries: ClientCatalogEntry[] = await Promise.all(
+  getPacks().map(async (pack) => {
+    const firstSlug = pack.items[0];
+    const firstProduct = getProducts().find((p) => p.slug === firstSlug);
+    const thumb = firstProduct
+      ? await getOptimizedSrc(getProductImage(firstProduct.image), 240)
+      : "";
+    return {
+      slug: pack.slug,
+      name: pack.name,
+      size: `${pack.items.length} produits`,
+      price: pack.price,
+      image: thumb,
+    };
+  }),
+);
+
+const clientCatalog = [...productEntries, ...packEntries];
+---
+
+<!doctype html>
+<html lang={site.locale}>
+  <head>
+    <Seo {...props} />
+    <slot name="head" />
+  </head>
+  <body>
+    <Leaf sprite={true} />
+    <TopStrip />
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <CartDrawer />
+    <Toast />
+    <script
+      type="application/json"
+      id="catalog"
+      set:html={JSON.stringify(clientCatalog)}
+    />
+  </body>
+</html>

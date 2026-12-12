@@ -1,0 +1,167 @@
+---
+// Renders a product card with 3D-tilt bottle showcase, category tag, description, price, and add-to-cart button.
+// Props: product (Product), index (number, controls leaf orientation)
+import { Picture } from "astro:assets";
+import type { Product } from "../../data/types";
+import { formatPrice, withBase } from "../../lib/format";
+import { getProductImage } from "../../lib/images";
+import AddToCart from "../ui/AddToCart.astro";
+import Leaf from "../ui/Leaf.astro";
+
+interface Props {
+  product: Product;
+  index?: number;
+}
+
+const { product, index = 0 } = Astro.props;
+const imageMeta = getProductImage(product.image);
+const productHref = withBase(`/produits/${product.slug}`);
+---
+
+<article class="card" data-cat={product.category}>
+  <a class="pic" href={productHref} aria-label={`Voir ${product.name}`}>
+    <span class="tilt">
+      <span class="disc" aria-hidden="true"></span>
+      <Leaf variant="leaf" class={index % 2 === 1 ? "lf r" : "lf"} />
+      <span class="tag">{product.tag}</span>
+      <Picture
+        src={imageMeta}
+        formats={["avif", "webp"]}
+        widths={[280, 480]}
+        sizes="(max-width: 600px) 80vw, 280px"
+        alt={`${product.name} Céleste Professional, ${product.size}`}
+        loading="lazy"
+      />
+    </span>
+  </a>
+
+  <h3>
+    <a href={productHref}>{product.name}</a>
+  </h3>
+  <p class="d">{product.short}</p>
+
+  <div class="row">
+    <span class="price">{formatPrice(product.price)}</span>
+    <span class="sz">{product.size}</span>
+    <AddToCart slug={product.slug} />
+  </div>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pic {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    border-radius: 22px;
+    background: linear-gradient(180deg, var(--porc), #e7eff3);
+    perspective: 900px;
+    overflow: hidden;
+    text-decoration: none;
+  }
+
+  .pic .tilt {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease-out;
+  }
+
+  .pic .disc {
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    bottom: 9%;
+    height: 15%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, #fff, rgba(255, 255, 255, 0));
+    transform: translateZ(0);
+  }
+
+  .pic :global(.lf) {
+    position: absolute;
+    width: 46%;
+    height: 22%;
+    bottom: 12%;
+    left: 6%;
+    transform: translateZ(14px) rotate(-24deg);
+    opacity: 0.9;
+  }
+
+  .pic :global(.lf.r) {
+    left: auto;
+    right: 4%;
+    transform: translateZ(14px) rotate(-156deg) scaleY(-1);
+  }
+
+  .pic :global(picture),
+  .pic :global(img) {
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    top: 9%;
+    bottom: 12%;
+    width: 76%;
+    height: 79%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    transform: translateZ(46px);
+    filter: drop-shadow(0 16px 14px rgba(15, 42, 77, 0.16));
+  }
+
+  .pic .tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: #fff;
+    color: var(--turq-ink);
+    padding: 5px 10px;
+    border-radius: 999px;
+    transform: translateZ(60px);
+  }
+
+  .card h3 {
+    font: 600 22px/1.15 var(--font-display);
+    margin-top: 18px;
+  }
+
+  .card h3 a {
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  .card h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .card .d {
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: 6px;
+  }
+
+  .card .row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+  }
+
+  .card .price {
+    font-weight: 700;
+    font-size: 19px;
+  }
+
+  .card .sz {
+    color: var(--muted);
+    font-size: 14px;
+  }
+</style>

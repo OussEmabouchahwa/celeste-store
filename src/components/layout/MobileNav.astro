@@ -1,0 +1,103 @@
+---
+// Renders mobile hamburger toggle button and collapsible navigation grid.
+// Props: items ({ label: string; href: string }[])
+import { withBase } from "../../lib/format";
+
+interface Props {
+  items: Array<{ label: string; href: string }>;
+}
+
+const { items } = Astro.props;
+---
+
+<button
+  class="menubtn"
+  id="menuBtn"
+  type="button"
+  aria-label="Menu"
+  aria-expanded="false"
+  aria-controls="mobileNav"
+>
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    aria-hidden="true"
+  >
+    <path d="M4 7h16M4 12h16M4 17h16"></path>
+  </svg>
+</button>
+
+<nav class="mobnav" id="mobileNav" aria-label="Navigation mobile" hidden>
+  <div class="wrap">
+    {items.map((item) => <a href={item.href}>{item.label}</a>)}
+    <a href={withBase("/a-propos")}>À propos</a>
+  </div>
+</nav>
+
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const mobileNav = document.getElementById("mobileNav");
+  menuBtn?.addEventListener("click", () => {
+    if (!mobileNav) return;
+    const open = menuBtn.getAttribute("aria-expanded") === "true";
+    menuBtn.setAttribute("aria-expanded", String(!open));
+    mobileNav.hidden = open;
+  });
+</script>
+
+<style>
+  .menubtn {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--navy);
+    place-items: center;
+  }
+
+  .menubtn svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .mobnav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+    padding: 12px 0 16px;
+    box-shadow: 0 14px 28px rgba(10, 29, 56, 0.08);
+  }
+
+  .mobnav .wrap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mobnav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: var(--porc);
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  @media (max-width: 900px) {
+    .menubtn {
+      display: grid;
+    }
+  }
+</style>

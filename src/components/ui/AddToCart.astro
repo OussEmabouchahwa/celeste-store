@@ -1,0 +1,77 @@
+---
+// Renders an add-to-cart button wired via data-add={slug} for the global cart store.
+// Props: slug, label? ("Ajouter" | "Ajouter le pack" | "Ajouter au panier"), variant? ("navy" | "turq")
+interface Props {
+  slug: string;
+  label?: string;
+  variant?: "navy" | "turq";
+}
+
+const { slug, label = "Ajouter", variant = "navy" } = Astro.props;
+---
+
+<button type="button" class={`add add-${variant}`} data-add={slug}>
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    aria-hidden="true"
+  >
+    <path d="M12 5v14M5 12h14"></path>
+  </svg>
+  <span>{label}</span>
+</button>
+
+<style>
+  .add {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 0;
+    font-weight: 600;
+    font-size: 15px;
+    transition:
+      background 0.2s,
+      transform 0.15s;
+    white-space: nowrap;
+  }
+
+  .add:active {
+    transform: scale(0.97);
+  }
+
+  .add-navy {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  .add-navy:hover {
+    background: #1b3d69;
+  }
+
+  .add-turq {
+    background: var(--turq);
+    color: var(--deep);
+  }
+
+  .add-turq:hover {
+    background: #7ad4d0;
+  }
+
+  .add svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .add.ok {
+    background: var(--turq-ink);
+    color: #fff;
+  }
+</style>

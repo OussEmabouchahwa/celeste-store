@@ -1,0 +1,120 @@
+---
+// Contact page displaying WhatsApp, phone, email, address, hours, and social channels from site.ts (hides empty values).
+import ContactCard from "../components/contact/ContactCard.astro";
+import SocialLinks from "../components/layout/SocialLinks.astro";
+import Breadcrumb from "../components/ui/Breadcrumb.astro";
+import { site } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/format";
+import { breadcrumbJsonLd } from "../lib/seo";
+
+const siteOrigin = (Astro.site?.toString() || site.url).replace(/\/+$/, "");
+const schemas = [
+  breadcrumbJsonLd(
+    [
+      { name: "Accueil", path: "/" },
+      { name: "Contact", path: "/contact" },
+    ],
+    siteOrigin,
+  ),
+];
+---
+
+<BaseLayout
+  title="Contact et commande WhatsApp"
+  description="Contactez Céleste Professional sur WhatsApp ou par téléphone pour toute question sur nos soins visage et cheveux. Livraison partout en Tunisie."
+  path="/contact"
+  schemas={schemas}
+>
+  <section class="sec contact-page">
+    <div class="wrap">
+      <Breadcrumb
+        items={[
+          { name: "Accueil", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ]}
+      />
+      <h1>Contactez {site.name}</h1>
+      <p class="lead">
+        Une question sur votre type de peau, vos boucles ou le suivi de votre
+        commande ? Écrivez-nous directement.
+      </p>
+
+      <div class="cols">
+        <ContactCard />
+        <div class="card-box">
+          <h2>Réseaux sociaux</h2>
+          <p class="sub">
+            Suivez nos routines et nouveautés sur nos pages officielles.
+          </p>
+          <div class="soc-list">
+            <SocialLinks variant="cards" includeWhatsapp={false} />
+          </div>
+          <p class="help-link">
+            Pour passer commande, ajoutez vos produits au panier ou consultez{
+              " "
+            }
+            <a href={withBase("/livraison-paiement")}
+              >les modalités de livraison et paiement</a
+            >.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-page {
+    padding-top: 36px;
+  }
+  h1 {
+    margin-top: 20px;
+    font-size: clamp(32px, 4.4vw, 52px);
+  }
+  .lead {
+    color: var(--muted);
+    max-width: 54ch;
+    margin-top: 12px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 36px;
+  }
+  .card-box {
+    background: var(--porc);
+    border-radius: 24px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-box h2 {
+    font-size: 24px;
+  }
+  .sub {
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .soc-list {
+    margin-top: 20px;
+  }
+  .soc-list :global(a) {
+    background: #fff;
+  }
+  .help-link {
+    margin-top: 20px;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .help-link a {
+    color: var(--navy);
+    font-weight: 600;
+  }
+  @media (max-width: 820px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

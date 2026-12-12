@@ -1,0 +1,86 @@
+---
+// Renders the pack visual showcase (lifestyle photo or side-by-side product cutouts) and included product links.
+// Props: pack (Pack), items (Product[])
+import { Picture } from "astro:assets";
+import type { Pack, Product } from "../../data/types";
+import { getLifestyleImage, getProductImage } from "../../lib/images";
+
+interface Props {
+  pack: Pack;
+  items: Product[];
+}
+
+const { pack, items } = Astro.props;
+---
+
+<div class="showcase">
+  {
+    pack.photo ? (
+      <Picture
+        src={getLifestyleImage(pack.photo)}
+        formats={["avif", "webp"]}
+        widths={[480, 760]}
+        sizes="(max-width: 860px) 92vw, 540px"
+        alt={pack.photoAlt}
+        class="cover"
+        loading="eager"
+        fetchpriority="high"
+      />
+    ) : (
+      <div class="duo-grid">
+        {items.map((item) => (
+          <Picture
+            src={getProductImage(item.image)}
+            formats={["avif", "webp"]}
+            widths={[260, 420]}
+            sizes="220px"
+            alt={`${item.name} Céleste Professional`}
+            loading="eager"
+          />
+        ))}
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .showcase {
+    border-radius: 28px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    max-height: 540px;
+    background: radial-gradient(
+      80% 90% at 75% 85%,
+      #ffffff 0%,
+      #e6f5f3 40%,
+      #cfe6ec 100%
+    );
+    display: grid;
+    place-items: center;
+  }
+
+  .showcase :global(picture),
+  .showcase :global(img.cover) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 18%;
+  }
+
+  .duo-grid {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    height: 100%;
+    padding: 36px 24px;
+  }
+
+  .duo-grid :global(img) {
+    max-height: 360px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 14px rgba(15, 42, 77, 0.18));
+  }
+</style>

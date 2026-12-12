@@ -1,0 +1,64 @@
+---
+// Renders accessible breadcrumb navigation with Home, intermediate segments, and current page.
+// Props: items ({ name: string; path: string }[])
+import { withBase } from "../../lib/format";
+
+interface Props {
+  items: Array<{ name: string; path: string }>;
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="bc" aria-label="Fil d’Ariane">
+  <ol>
+    {
+      items.map((item, idx) => {
+        const isLast = idx === items.length - 1;
+        return (
+          <li>
+            {isLast ? (
+              <span aria-current="page">{item.name}</span>
+            ) : (
+              <a href={withBase(item.path)}>{item.name}</a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>
+
+<style>
+  .bc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .bc li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bc li:not(:last-child)::after {
+    content: "›";
+    opacity: 0.65;
+  }
+
+  .bc a {
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .bc a:hover {
+    text-decoration: underline;
+  }
+</style>

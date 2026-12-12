@@ -1,0 +1,144 @@
+---
+// Delivery & payment information page (/livraison-paiement) explaining WhatsApp checkout, 24 governorates, and cash on delivery.
+import Breadcrumb from "../components/ui/Breadcrumb.astro";
+import { governorates } from "../data/governorates";
+import { site } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { formatPrice, withBase } from "../lib/format";
+import { breadcrumbJsonLd } from "../lib/seo";
+
+const siteOrigin = (Astro.site?.toString() || site.url).replace(/\/+$/, "");
+const deliveryLabel =
+  site.deliveryFee === null
+    ? "Frais de livraison confirmés sur WhatsApp avant l’expédition."
+    : `Frais de livraison : ${formatPrice(site.deliveryFee)} partout en Tunisie.`;
+
+const schemas = [
+  breadcrumbJsonLd(
+    [
+      { name: "Accueil", path: "/" },
+      { name: "Livraison et paiement", path: "/livraison-paiement" },
+    ],
+    siteOrigin,
+  ),
+];
+---
+
+<BaseLayout
+  title="Livraison et paiement à la livraison"
+  description="Comment commander sur Céleste Professional : commande rapide sur WhatsApp, livraison dans les 24 gouvernorats de Tunisie et paiement à la livraison."
+  path="/livraison-paiement"
+  schemas={schemas}
+>
+  <section class="sec delivery">
+    <div class="wrap">
+      <Breadcrumb
+        items={[
+          { name: "Accueil", path: "/" },
+          { name: "Livraison et paiement", path: "/livraison-paiement" },
+        ]}
+      />
+      <h1>Livraison et paiement en Tunisie</h1>
+      <p class="lead">
+        Vous passez commande en quelques secondes sans créer de compte et vous
+        payez uniquement à la réception de votre colis.
+      </p>
+
+      <div class="cards">
+        <article>
+          <h2>1. Paiement à la livraison</h2>
+          <p>
+            Aucune carte bancaire n’est demandée en ligne. Le règlement
+            s’effectue en espèces directement au livreur lors de la remise de
+            votre commande.
+          </p>
+        </article>
+        <article>
+          <h2>2. Confirmation sur WhatsApp</h2>
+          <p>
+            Dès que vous validez votre panier, le récapitulatif s’ouvre dans
+            WhatsApp. {deliveryLabel}
+          </p>
+        </article>
+        <article>
+          <h2>3. Couverture nationale</h2>
+          <p>
+            Nous livrons dans les 24 gouvernorats de Tunisie : {
+              governorates.join(", ")
+            }.
+          </p>
+        </article>
+      </div>
+
+      <div class="cta">
+        <a class="btn btn-navy" href={withBase("/produits")}
+          >Choisir mes produits</a
+        >
+        <a class="btn btn-outline" href={withBase("/contact")}
+          >Poser une question</a
+        >
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .delivery {
+    padding-top: 36px;
+  }
+  h1 {
+    margin-top: 20px;
+    font-size: clamp(32px, 4.4vw, 52px);
+  }
+  .lead {
+    color: var(--muted);
+    max-width: 56ch;
+    margin-top: 12px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 36px;
+  }
+  article {
+    background: var(--porc);
+    border-radius: 22px;
+    padding: 26px;
+  }
+  article h2 {
+    font-size: 20px;
+    font-family: var(--font-body);
+  }
+  article p {
+    color: var(--muted);
+    margin-top: 10px;
+    font-size: 15.5px;
+  }
+  .cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .btn-outline:hover {
+    border-color: var(--navy);
+    background: var(--porc);
+  }
+  @media (max-width: 860px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,125 @@
+---
+// Renders the 3D product orbit stage with arched lifestyle portrait, droplets, leaves, arrows, and active caption bar.
+// Props: products (readonly Product[])
+import { Picture } from "astro:assets";
+import type { Product } from "../../data/types";
+import { formatPrice, withBase } from "../../lib/format";
+import { getLifestyleImage, getProductImage } from "../../lib/images";
+import Drop from "../ui/Drop.astro";
+import Leaf from "../ui/Leaf.astro";
+import "./orbit.css";
+import "./orbit-caption.css";
+
+interface Props {
+  products: readonly Product[];
+}
+
+const { products } = Astro.props;
+const heroPhoto = getLifestyleImage("femme-cheveux");
+const orbitData = products.map((p) => ({
+  slug: p.slug,
+  name: p.name,
+  size: p.size,
+  price: p.price,
+  priceText: formatPrice(p.price),
+  href: withBase(`/produits/${p.slug}`),
+  wide: Boolean(p.wide),
+}));
+const first = orbitData[0];
+---
+
+<div
+  class="stage"
+  id="stage"
+  aria-roledescription="carrousel"
+  aria-label="Produits Céleste en 3D"
+  data-items={JSON.stringify(orbitData)}
+>
+  <span class="hint">Faites glisser pour tourner</span>
+  <span class="archline" aria-hidden="true"></span>
+  <div class="arch">
+    <Picture
+      src={heroPhoto}
+      formats={["avif", "webp"]}
+      widths={[320, 480]}
+      sizes="(max-width: 520px) 220px, 320px"
+      alt="Femme aux cheveux longs et brillants"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+
+  <Leaf
+    variant="mono"
+    style="left:2%;top:46%;width:150px;height:150px;transform:rotate(-18deg);z-index:0"
+  />
+  <Leaf
+    variant="sprig"
+    style="right:4%;top:50%;width:110px;height:140px;transform:rotate(36deg);z-index:0"
+  />
+  <Drop style="left:22%;top:86%;width:16px;height:16px;z-index:150" />
+  <Drop style="left:26%;top:83%;width:9px;height:9px;z-index:150" />
+  <Drop style="right:20%;top:87%;width:13px;height:13px;z-index:150" />
+  <Drop style="right:27%;top:90%;width:7px;height:7px;z-index:150" />
+
+  {
+    products.map((product, index) => (
+      <button
+        type="button"
+        class="orb"
+        data-i={index}
+        aria-label={`${product.name}, ${formatPrice(product.price)}`}
+      >
+        <Picture
+          src={getProductImage(product.image)}
+          formats={["avif", "webp"]}
+          widths={[240, 360]}
+          sizes="220px"
+          alt=""
+          loading="eager"
+        />
+      </button>
+    ))
+  }
+
+  <div class="arrows">
+    <button type="button" id="prev" aria-label="Produit précédent">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path d="M15 5l-7 7 7 7"></path>
+      </svg>
+    </button>
+    <button type="button" id="next" aria-label="Produit suivant">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path d="M9 5l7 7-7 7"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="caption" aria-live="polite">
+    <a id="capLink" href={first.href} class="cap-info">
+      <span class="nm" id="capName">{first.name}</span>
+      <span class="sz" id="capSize">{first.size}</span>
+      <span class="pr" id="capPrice">{first.priceText}</span>
+    </a>
+    <button type="button" class="btn btn-turq" id="capAdd">
+      Ajouter<span class="long">&nbsp;au panier</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  import { initOrbit } from "../../scripts/orbit";
+  initOrbit();
+</script>

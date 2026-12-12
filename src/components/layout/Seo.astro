@@ -1,0 +1,81 @@
+---
+// Renders page SEO meta tags, Open Graph, Twitter cards, canonical link, and JSON-LD blocks.
+// Props: title?, description, path, ogType?, ogImage?, schemas?, includeLlmsLink?, noindex?
+import { site } from "../../data/site";
+import { absoluteUrl, withBase } from "../../lib/format";
+import { buildTitle, organizationJsonLd, webSiteJsonLd } from "../../lib/seo";
+
+interface Props {
+  title?: string;
+  description: string;
+  path: string;
+  ogType?: "website" | "product";
+  ogImage?: string;
+  schemas?: Record<string, unknown>[];
+  includeLlmsLink?: boolean;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  path,
+  ogType = "website",
+  ogImage = "/og/home.png",
+  schemas = [],
+  includeLlmsLink = false,
+  noindex = false,
+} = Astro.props;
+
+const siteOrigin = (Astro.site?.toString() || site.url).replace(/\/+$/, "");
+const fullTitle = buildTitle(title);
+const canonical = absoluteUrl(siteOrigin, withBase(path));
+const ogImageUrl = ogImage.startsWith("http")
+  ? ogImage
+  : absoluteUrl(siteOrigin, withBase(ogImage));
+
+const allSchemas = [
+  organizationJsonLd(siteOrigin),
+  webSiteJsonLd(siteOrigin),
+  ...schemas,
+];
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex, follow" />}
+<link rel="canonical" href={canonical} />
+<meta name="theme-color" content="#0F2A4D" />
+<link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+<link rel="apple-touch-icon" href={withBase("/og/apple-touch-icon.png")} />
+{
+  includeLlmsLink && (
+    <link
+      rel="alternate"
+      type="text/markdown"
+      href={withBase("/llms.txt")}
+      title="LLMs catalog summary"
+    />
+  )
+}
+
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content="fr_TN" />
+<meta property="og:site_name" content={site.name} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+{
+  allSchemas.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))
+}

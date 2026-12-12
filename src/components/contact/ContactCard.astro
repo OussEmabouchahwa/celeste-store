@@ -1,0 +1,128 @@
+---
+// Renders the direct contact coordinates card (WhatsApp, phone, email, address, hours) from site.ts.
+import { site } from "../../data/site";
+---
+
+<div class="card-box">
+  <h2>Coordonnées directes</h2>
+  <dl class="details">
+    {
+      site.whatsapp && (
+        <div>
+          <dt>WhatsApp</dt>
+          <dd>
+            <a
+              href={`https://wa.me/${site.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {site.phone || `+${site.whatsapp}`}
+            </a>
+          </dd>
+        </div>
+      )
+    }
+    {
+      site.phone && (
+        <div>
+          <dt>Téléphone</dt>
+          <dd>
+            <a href={`tel:+${site.whatsapp || site.phone.replace(/\D/g, "")}`}>
+              {site.phone}
+            </a>
+          </dd>
+        </div>
+      )
+    }
+    {
+      site.email && (
+        <div>
+          <dt>E-mail</dt>
+          <dd>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </dd>
+        </div>
+      )
+    }
+    {
+      site.address && (
+        <div>
+          <dt>Adresse</dt>
+          <dd>{site.address}</dd>
+        </div>
+      )
+    }
+    {
+      site.hours && (
+        <div>
+          <dt>Horaires</dt>
+          <dd>{site.hours}</dd>
+        </div>
+      )
+    }
+  </dl>
+
+  {
+    site.whatsapp && (
+      <a
+        class="btn btn-wa"
+        href={`https://wa.me/${site.whatsapp}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-wa" />
+        </svg>
+        Écrire sur WhatsApp
+      </a>
+    )
+  }
+</div>
+
+<style>
+  .card-box {
+    background: var(--porc);
+    border-radius: 24px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-box h2 {
+    font-size: 24px;
+  }
+  .details {
+    margin: 20px 0 0;
+    display: grid;
+    gap: 14px;
+  }
+  .details dt {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .details dd {
+    margin: 2px 0 0;
+    font-size: 16.5px;
+    font-weight: 600;
+  }
+  .details a {
+    color: var(--navy);
+    text-decoration: none;
+  }
+  .details a:hover {
+    text-decoration: underline;
+  }
+  .btn-wa {
+    margin-top: 24px;
+    background: var(--wa-green);
+    color: #fff;
+    align-self: flex-start;
+  }
+  .btn-wa:hover {
+    background: var(--wa-green-hover);
+  }
+  .btn-wa svg {
+    width: 20px;
+    height: 20px;
+  }
+</style>

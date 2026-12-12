@@ -1,0 +1,115 @@
+---
+// Renders the 3-step "Commander en une minute" section with the WhatsApp phone preview.
+import Leaf from "../ui/Leaf.astro";
+import WhatsAppPreview from "./WhatsAppPreview.astro";
+---
+
+<section class="sec commander" id="commander">
+  <div class="wrap how">
+    <div>
+      <h2>Commander en une minute</h2>
+      <p class="sub">Pas de compte à créer, pas de paiement en ligne.</p>
+      <div class="steps">
+        <div class="step">
+          <b>1</b>
+          <div>
+            <h3>Ajoutez au panier</h3>
+            <p>
+              Un produit, un pack ou les deux. Modifiez les quantités quand vous
+              voulez.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <b>2</b>
+          <div>
+            <h3>Laissez vos coordonnées</h3>
+            <p>
+              Nom, téléphone, gouvernorat et adresse. Quatre champs, c’est tout.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <b>3</b>
+          <div>
+            <h3>Confirmez la commande</h3>
+            <p>
+              Votre commande nous arrive directement sur WhatsApp. On vous
+              appelle pour confirmer la livraison.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-wrap">
+      <Leaf
+        variant="sprig"
+        style="left:-90px;bottom:-30px;width:200px;height:250px;transform:rotate(-30deg)"
+      />
+      <Leaf
+        variant="mono"
+        style="right:-70px;top:-30px;width:140px;height:140px;transform:rotate(30deg)"
+      />
+      <WhatsAppPreview />
+    </div>
+  </div>
+</section>
+
+<style>
+  .commander {
+    background: var(--porc);
+    overflow: hidden;
+  }
+
+  .how {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 56px;
+    align-items: center;
+  }
+
+  .sub {
+    color: var(--muted);
+    margin-top: 12px;
+  }
+
+  .steps {
+    display: grid;
+    gap: 28px;
+    margin-top: 40px;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  .step b {
+    font: 600 44px/1 var(--font-display);
+    color: var(--turq-ink);
+  }
+
+  .step h3 {
+    font: 600 20px/1.2 var(--font-body);
+  }
+
+  .step p {
+    color: var(--muted);
+    margin-top: 6px;
+    max-width: 44ch;
+  }
+
+  .preview-wrap {
+    position: relative;
+    justify-self: center;
+  }
+
+  @media (max-width: 860px) {
+    .how {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

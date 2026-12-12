@@ -1,0 +1,168 @@
+---
+// Brand story page (/a-propos) presenting direct-from-brand manufacturing and transparent claims.
+import { Picture } from "astro:assets";
+import Breadcrumb from "../components/ui/Breadcrumb.astro";
+import { site } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/format";
+import { getLifestyleImage } from "../lib/images";
+import { breadcrumbJsonLd } from "../lib/seo";
+
+const siteOrigin = (Astro.site?.toString() || site.url).replace(/\/+$/, "");
+const schemas = [
+  breadcrumbJsonLd(
+    [
+      { name: "Accueil", path: "/" },
+      { name: "À propos", path: "/a-propos" },
+    ],
+    siteOrigin,
+  ),
+];
+---
+
+<BaseLayout
+  title="À propos de Céleste Professional"
+  description="Découvrez Céleste Professional : soins visage et cheveux conçus, fabriqués et vendus directement par la marque en Tunisie, sans intermédiaire."
+  path="/a-propos"
+  schemas={schemas}
+>
+  <section class="sec about">
+    <div class="wrap">
+      <Breadcrumb
+        items={[
+          { name: "Accueil", path: "/" },
+          { name: "À propos", path: "/a-propos" },
+        ]}
+      />
+      <div class="grid">
+        <div>
+          <h1>Des soins fabriqués et vendus directement par la marque.</h1>
+          <p class="lead">
+            {site.name} développe ses propres formules visage et cheveux en Tunisie,
+            avec une gamme courte et ciblée, livrée directement de l’atelier jusqu’à
+            chez vous.
+          </p>
+          <div class="points">
+            <article>
+              <h2>Zéro intermédiaire</h2>
+              <p>
+                Vous commandez directement auprès de la marque. C’est la
+                garantie de recevoir un produit authentique, conservé dans de
+                bonnes conditions et au juste prix.
+              </p>
+            </article>
+            <article>
+              <h2>Des routines simples et ciblées</h2>
+              <p>
+                Sept soins essentiels pour les besoins du quotidien : purifier
+                et hydrater la peau mixte à grasse, lisser et protéger les
+                longueurs, ou définir les boucles sans sulfate ni paraben.
+              </p>
+            </article>
+            <article>
+              <h2>Commande transparente</h2>
+              <p>
+                Pas de création de compte ni de paiement en ligne. Vous
+                choisissez vos soins, vous confirmez par WhatsApp, et vous
+                réglez à la livraison partout en Tunisie.
+              </p>
+            </article>
+          </div>
+          <div class="cta">
+            <a class="btn btn-navy" href={withBase("/produits")}
+              >Découvrir les produits</a
+            >
+            <a class="btn btn-outline" href={withBase("/packs")}
+              >Voir les packs</a
+            >
+          </div>
+        </div>
+
+        <div class="photo">
+          <Picture
+            src={getLifestyleImage("femme-creme")}
+            formats={["avif", "webp"]}
+            widths={[480, 760]}
+            sizes="(max-width: 860px) 92vw, 520px"
+            alt="Femme appliquant la crème hydratante visage Céleste Professional"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about {
+    padding-top: 36px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 48px;
+    align-items: center;
+    margin-top: 24px;
+  }
+  h1 {
+    font-size: clamp(32px, 4.2vw, 50px);
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 17.5px;
+    margin-top: 14px;
+    max-width: 54ch;
+  }
+  .points {
+    display: grid;
+    gap: 22px;
+    margin-top: 32px;
+  }
+  .points h2 {
+    font-size: 20px;
+    font-family: var(--font-body);
+  }
+  .points p {
+    color: var(--muted);
+    margin-top: 6px;
+    max-width: 54ch;
+  }
+  .cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+  }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .btn-outline:hover {
+    border-color: var(--navy);
+    background: var(--porc);
+  }
+  .photo {
+    border-radius: 28px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+  }
+  .photo :global(picture),
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 18%;
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

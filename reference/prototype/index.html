@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Céleste Professional</title>
+<meta name="claude:search" content="Boutique en ligne de la marque de cosmétiques Céleste Professional : soins visage et cheveux, packs et routines. On fait tourner un carrousel 3D de produits, on ajoute au panier, puis on remplit un formulaire court qui envoie la commande sur WhatsApp. Design premium bleu marine, blanc et turquoise avec touches dorées, comme une boutique e-commerce de parapharmacie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: navy fields + porcelain white, turquoise for actions, gold only for savings and the brand line. Outfit for headlines (same as the wordmark, easy to read), Figtree for everything you read or tap. The one bold moment: the 3D product orbit in the hero. */
+:root{--navy:#0F2A4D;--deep:#0A1D38;--porc:#F3F7F9;--line:#DCE5EB;--turq:#5CC6C1;--turq-ink:#167E7A;--gold:#C9A24B;--muted:#51667F;--white:#fff;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--white);color:var(--navy);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.4vw,48px)}
+p{margin:0}
+[hidden]{display:none!important}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--turq);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:0;font-weight:600;text-decoration:none;transition:transform .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-turq{background:var(--turq);color:var(--deep)}.btn-turq:hover{background:#7ad4d0}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:#1b3d69}
+.btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lv{position:absolute;pointer-events:none;overflow:visible}
+@media(max-width:900px){.hide-m{display:none}}
+.drop{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 34% 30%,#fff 0 14%,rgba(255,255,255,.45) 26%,rgba(160,225,222,.18) 62%,rgba(255,255,255,.55) 100%);box-shadow:inset -2px -3px 6px rgba(10,29,56,.18),0 5px 10px rgba(10,29,56,.18)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd3a3"/><stop offset=".5" stop-color="#3a9a62"/><stop offset="1" stop-color="#1d6340"/></linearGradient>
+<linearGradient id="lg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2c7d52"/><stop offset="1" stop-color="#7cc996"/></linearGradient>
+<symbol id="leaf" viewBox="0 0 160 60" overflow="visible"><path d="M2 30C38 4 104-2 158 30C104 62 38 56 2 30Z" fill="url(#lg)"/><path d="M6 30C58 27 108 27 152 30" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"/><path d="M40 29l18-12M70 29l20-14M100 29l18-11M40 31l18 12M70 31l20 14M100 31l18 11" stroke="rgba(255,255,255,.25)" stroke-width="1.4" fill="none"/></symbol>
+<symbol id="sprig" viewBox="0 0 240 300" overflow="visible">
+<path d="M120 298C114 220 120 120 134 10" stroke="#2a7a4e" stroke-width="4" fill="none" stroke-linecap="round"/>
+<use href="#leaf" y="-30" width="160" height="60" transform="translate(117 252) rotate(-150) scale(.78)"/>
+<use href="#leaf" y="-30" width="160" height="60" transform="translate(118 214) rotate(-28) scale(.8)"/>
+<use href="#leaf" y="-30" width="160" height="60" transform="translate(120 168) rotate(-155) scale(.7)"/>
+<use href="#leaf" y="-30" width="160" height="60" transform="translate(123 124) rotate(-24) scale(.7)"/>
+<use href="#leaf" y="-30" width="160" height="60" transform="translate(127 80) rotate(-150) scale(.58)"/>
+<use href="#leaf" y="-30" width="160" height="60" transform="translate(130 46) rotate(-30) scale(.56)"/>
+<use href="#leaf" y="-30" width="160" height="60" transform="translate(134 12) rotate(-84) scale(.5)"/>
+</symbol>
+<symbol id="mono" viewBox="0 0 200 200" overflow="visible"><path d="M100 196C98 150 96 110 100 70" stroke="#2a7a4e" stroke-width="4" fill="none"/><path d="M100 72C40 70 6 30 30 6c30 14 52 6 70 30 18-24 40-16 70-30 24 24-10 64-70 66Z" fill="url(#lg2)"/><path d="M100 72V30M100 60L64 30M100 60l36-30M100 46L76 18M100 46l24-28" stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.6V21z" fill="currentColor"/></symbol>
+<symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3c-1.4.1-2.7-.3-3.9-1.1v6c0 3.4-2.5 5.8-5.7 5.8a5.6 5.6 0 01-1-11.2v3.1a2.6 2.6 0 102 2.5V3z" fill="currentColor"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.1 5.1 0 001.1 2.7 11.7 11.7 0 004.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<!-- Top strip + header -->
+<style>
+.strip{background:var(--deep);color:#cfe0ea;font-size:13.5px}
+.strip .wrap{display:flex;gap:28px;justify-content:center;align-items:center;min-height:38px;flex-wrap:wrap}
+.strip span{display:inline-flex;gap:8px;align-items:center}
+.strip svg{width:16px;height:16px;color:var(--turq)}
+.strip .soc{margin-left:auto;display:flex;gap:6px}.strip .soc a{color:#cfe0ea;display:grid;place-items:center;width:30px;height:30px;border-radius:50%}.strip .soc a:hover{background:rgba(255,255,255,.1);color:#fff}.strip .soc svg{color:inherit;width:17px;height:17px}
+@media(max-width:820px){.strip .soc{display:none}}
+header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
+.logo{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--navy);line-height:1}
+.logo b{font:600 34px/0.9 Outfit,sans-serif;letter-spacing:-.035em}
+.logo small{font:600 9.5px/1 Figtree,sans-serif;letter-spacing:.34em;margin-top:5px;padding-left:.34em}
+nav.main{display:flex;gap:4px;margin-left:auto}
+nav.main a{padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--navy);font-weight:500}
+nav.main a:hover{background:var(--porc)}
+.cartbtn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--navy);color:#fff;font-weight:600}
+.cartbtn svg{width:22px;height:22px}
+.cartbtn .n{min-width:22px;height:22px;border-radius:11px;background:var(--turq);color:var(--deep);font-size:13px;display:grid;place-items:center;padding:0 6px}
+.cartbtn.bump{animation:bump .45s}
+@keyframes bump{40%{transform:scale(1.12)}}
+@media(max-width:820px){nav.main{display:none}.cartbtn{margin-left:auto}.cartbtn .lbl{display:none}.strip .wrap{gap:14px;font-size:12.5px}.strip .hide-s{display:none}}
+</style>
+<div class="strip"><div class="wrap">
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Livraison partout en Tunisie</span>
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Paiement à la livraison</span>
+  <span class="hide-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Fabriqués par la marque</span>
+  <span class="soc" data-social></span>
+</div></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#accueil" aria-label="Céleste Professional, accueil"><b>céleste</b><small>PROFESSIONAL</small></a>
+  <nav class="main" aria-label="Navigation">
+    <a href="#produits" data-filter="visage">Visage</a>
+    <a href="#produits" data-filter="cheveux">Cheveux</a>
+    <a href="#produits" data-filter="boucles">Boucles</a>
+    <a href="#packs">Packs</a>
+    <a href="#commander">Comment commander</a>
+  </nav>
+  <button class="cartbtn" id="cartBtn" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><span class="lbl">Panier</span><span class="n" id="cartCount">0</span></button>
+</div></header>
+
+<!-- Hero with 3D orbit -->
+<style>
+.hero{position:relative;background:radial-gradient(120% 90% at 78% 40%,#17406f 0%,var(--navy) 42%,var(--deep) 100%);color:#fff;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:24px;min-height:min(86vh,760px);padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:clamp(40px,5.4vw,68px);max-width:12ch}
+.hero .lead{margin-top:22px;font-size:18px;color:#c8d8e6;max-width:44ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.facts{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap;color:#c8d8e6;font-size:14.5px}
+.facts b{display:block;font:600 30px/1 Outfit,sans-serif;color:#fff;margin-bottom:6px}
+.facts b em{font-style:normal;color:var(--gold)}
+.stage{position:relative;height:clamp(440px,62vh,600px);perspective:1400px;touch-action:pan-y;user-select:none;cursor:grab}
+.stage.drag{cursor:grabbing}
+.stage::before{content:"";position:absolute;left:4%;right:4%;top:58%;height:34%;border-radius:50%;background:radial-gradient(closest-side,rgba(240,250,250,.98) 0%,rgba(205,236,236,.85) 38%,rgba(92,198,193,.32) 68%,rgba(92,198,193,0) 100%)}
+.stage::after{content:"";position:absolute;left:18%;right:18%;top:66%;height:14%;border-radius:50%;border:1px solid rgba(201,162,75,.45);pointer-events:none}
+.arch{position:absolute;left:50%;top:0;width:min(46%,320px);height:64%;transform:translateX(-50%);border-radius:999px 999px 28px 28px;overflow:hidden;z-index:0;box-shadow:0 30px 60px rgba(5,15,30,.45)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:66% 12%}
+.arch::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(201,162,75,.6);background:linear-gradient(180deg,rgba(10,29,56,0) 55%,rgba(10,29,56,.55))}
+.archline{position:absolute;left:50%;top:-12px;width:calc(min(46%,320px) + 24px);height:calc(64% + 12px);transform:translateX(-50%);border-radius:999px 999px 34px 34px;border:1px solid rgba(201,162,75,.35);border-bottom:0;z-index:0;pointer-events:none}
+.orb{position:absolute;left:50%;top:0;border:0;background:none;padding:0;transform-origin:50% 100%;will-change:transform,filter}
+.orb img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none;filter:drop-shadow(0 18px 18px rgba(10,29,56,.28));-webkit-box-reflect:below -2px linear-gradient(transparent 82%,rgba(255,255,255,.22))}
+.caption{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:center;gap:18px;background:rgba(10,29,56,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:8px 8px 8px 24px;white-space:nowrap;z-index:200}
+.caption .nm{font-weight:600}
+.caption .pr{color:var(--turq);font-weight:700;margin-left:8px}
+.caption .btn{min-height:44px;padding:0 18px;white-space:nowrap;gap:0}
+.arrows{position:absolute;top:44%;left:0;right:0;display:flex;justify-content:space-between;pointer-events:none;z-index:210}
+.arrows button{pointer-events:auto;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,29,56,.55);color:#fff;display:grid;place-items:center}
+.arrows button:hover{background:rgba(10,29,56,.85)}
+.arrows svg{width:20px;height:20px}
+.hint{position:absolute;top:8px;left:0;font-size:13px;color:#9fb6cb}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:36px}.hero h1{max-width:none}.stage{height:440px}.facts{gap:20px}}
+@media(max-width:520px){.caption{width:calc(100% - 8px);white-space:normal;justify-content:space-between;padding-left:18px;gap:10px;border-radius:24px}.caption .nm{display:block;line-height:1.2}.caption .pr{margin-left:0}.caption .sz,.caption .long{display:none}.hint{display:none}.facts{display:none}.stage{height:420px}.arrows{top:40%}}
+</style>
+<section class="hero" id="accueil">
+  <svg class="lv" style="left:-270px;bottom:-280px;width:300px;height:380px;transform:rotate(48deg);opacity:.9" viewBox="0 0 240 300"><use href="#sprig"/></svg>
+  <svg class="lv hide-m" style="right:-40px;top:20px;width:220px;height:280px;transform:rotate(-140deg) scaleX(-1);opacity:.85" viewBox="0 0 240 300"><use href="#sprig"/></svg>
+  <div class="wrap">
+    <div>
+      <h1>Des soins professionnels, fabriqués par la marque.</h1>
+      <p class="lead">Visage, cheveux et boucles. Choisissez vos produits, laissez votre adresse, et confirmez votre commande sur WhatsApp. Vous payez à la livraison.</p>
+      <div class="cta">
+        <a class="btn btn-turq" href="#produits">Voir les produits</a>
+        <a class="btn btn-ghost" href="#packs">Découvrir les packs</a>
+      </div>
+      <div class="facts">
+        <div><b>7</b>soins visage et cheveux</div>
+        <div><b>3</b>packs routine</div>
+        <div><b><em>−18 %</em></b>avec le pack Boucles</div>
+      </div>
+    </div>
+    <div class="stage" id="stage" aria-roledescription="carrousel" aria-label="Produits Céleste en 3D">
+      <span class="hint">Faites glisser pour tourner</span>
+      <span class="archline"></span><div class="arch"><img id="heroPhoto" src="img/femme-cheveux.webp" alt="Femme aux cheveux longs et brillants"></div>
+      <svg class="lv" style="left:2%;top:46%;width:150px;height:150px;transform:rotate(-18deg);z-index:0" viewBox="0 0 200 200"><use href="#mono"/></svg>
+      <svg class="lv" style="right:4%;top:50%;width:110px;height:140px;transform:rotate(36deg);z-index:0" viewBox="0 0 240 300"><use href="#sprig"/></svg>
+      <span class="drop" style="left:22%;top:86%;width:16px;height:16px;z-index:150"></span><span class="drop" style="left:26%;top:83%;width:9px;height:9px;z-index:150"></span><span class="drop" style="right:20%;top:87%;width:13px;height:13px;z-index:150"></span><span class="drop" style="right:27%;top:90%;width:7px;height:7px;z-index:150"></span>
+      <div class="arrows"><button id="prev" aria-label="Produit précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Produit suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="caption" aria-live="polite"><span><span class="nm" id="capName"></span> <span class="sz" id="capSize" style="color:#9fb6cb"></span><span class="pr" id="capPrice"></span></span><button class="btn btn-turq" id="capAdd">Ajouter<span class="long">&nbsp;au panier</span></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<style>
+.sec{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sec-head p{color:var(--muted);max-width:46ch;margin-top:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;color:var(--navy)}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 24px}
+.card{display:flex;flex-direction:column}
+.pic{position:relative;aspect-ratio:4/5;border:0;border-radius:22px;background:linear-gradient(180deg,var(--porc),#e7eff3);perspective:900px;padding:0;overflow:hidden}
+.pic .lf{position:absolute;width:46%;height:22%;bottom:12%;left:6%;transform:translateZ(14px) rotate(-24deg);opacity:.9}
+.pic .lf.r{left:auto;right:4%;transform:translateZ(14px) rotate(-156deg) scaleY(-1)}
+.pic .disc{position:absolute;left:14%;right:14%;bottom:9%;height:15%;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,0));transform:translateZ(0)}
+.pic .tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out}
+.pic img{position:absolute;left:12%;right:12%;top:9%;bottom:12%;width:76%;height:79%;object-fit:contain;object-position:50% 100%;transform:translateZ(46px);filter:drop-shadow(0 16px 14px rgba(15,42,77,.16))}
+.pic .tag{position:absolute;top:14px;left:14px;font-size:12.5px;font-weight:600;background:#fff;color:var(--turq-ink);padding:5px 10px;border-radius:999px;transform:translateZ(60px)}
+.card h3{font:600 22px/1.15 Outfit,sans-serif;margin-top:18px}
+.card .d{color:var(--muted);font-size:15px;margin-top:6px}
+.card .row{display:flex;align-items:center;gap:12px;margin-top:14px}
+.card .price{font-weight:700;font-size:19px}
+.card .sz{color:var(--muted);font-size:14px}
+.add{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--navy);color:#fff;font-weight:600;font-size:15px;transition:background .2s}
+.add:hover{background:#1b3d69}
+.add svg{width:18px;height:18px}
+.add.ok{background:var(--turq-ink)}
+.promo{border-radius:22px;background:var(--navy);color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;position:relative;overflow:hidden;min-height:320px}
+.promo::before{content:"";position:absolute;inset:auto -30% -40% -30%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(92,198,193,.45),transparent)}
+.promo b{font:600 30px/1.05 Outfit,sans-serif;position:relative}
+.promo span{position:relative;margin-top:10px;color:#c8d8e6}
+.promo em{position:relative;font-style:normal;color:var(--gold);font-weight:700;margin-top:18px}
+.promo:hover em{text-decoration:underline}
+</style>
+<section class="sec" id="produits">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2>Nos produits</h2><p>Chaque soin répond à un besoin précis. Touchez un produit pour voir ses détails.</p></div>
+      <div class="chips" role="group" aria-label="Filtrer les produits" id="chips">
+        <button data-f="tout" aria-pressed="true">Tout</button>
+        <button data-f="visage" aria-pressed="false">Visage</button>
+        <button data-f="cheveux" aria-pressed="false">Cheveux</button>
+        <button data-f="boucles" aria-pressed="false">Boucles</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- Packs -->
+<style>
+.packs{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.packs .sec-head p{color:#b9cbdc}
+.pgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-rows:auto auto;gap:24px}
+.pk{position:relative;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:330px;padding:28px;color:var(--navy)}
+.pk h3{font:600 30px/1.05 Outfit,sans-serif;position:relative}
+.pk .c{position:relative;font-size:15px;margin-top:8px;max-width:36ch}
+.pk .row{position:relative;display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.pk .old{text-decoration:line-through;font-size:15px;opacity:.7}
+.pk .price{font-weight:700;font-size:26px}
+.pk .save{font-size:13px;font-weight:700;color:#6c4f0f;background:#f6ecd2;border-radius:999px;padding:4px 10px}
+.pk .add{margin-left:auto}
+.pk-photo{color:#fff}
+.pk-photo.big{grid-row:span 2;min-height:640px;padding:32px}
+.pk-photo>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.pk-photo:not(.big)>img.bg{object-position:50% 12%}
+.pk-photo:not(.big) .mini img{height:72px}
+.pk-photo:not(.big) .c{max-width:34ch}
+.pk-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,29,56,0) 38%,rgba(10,29,56,.72) 60%,rgba(10,29,56,.96) 80%)}
+.pk-photo:not(.big)::before{background:linear-gradient(180deg,rgba(10,29,56,0) 36%,rgba(10,29,56,.7) 58%,rgba(10,29,56,.95) 80%)}
+.pk-photo .c{color:#e3edf5}
+.pk-photo::before{z-index:1}.pk-photo>img.bg{z-index:0}.pk-photo>:not(.bg){z-index:2}
+.pk-photo .mini{position:absolute;right:26px;top:26px;display:flex;align-items:flex-end;gap:4px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:20px;padding:12px 14px 10px}
+.pk-photo .mini img{height:110px;width:auto}
+.pk-photo .add{background:var(--turq);color:var(--deep)}.pk-photo .add:hover{background:#7ad4d0}
+.pk-scene{background:radial-gradient(80% 90% at 75% 85%,#ffffff 0%,#e6f5f3 40%,#cfe6ec 100%)}
+.pk-scene.alt{background:radial-gradient(80% 90% at 75% 85%,#fffdf7 0%,#f4efe2 45%,#e3ece9 100%)}
+.pk-scene .stagep{position:absolute;right:4%;top:6%;bottom:30%;width:56%;perspective:900px}
+.pk-scene .t{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .3s ease-out}
+.pk-scene .t img{position:absolute;bottom:0;height:100%;object-fit:contain;filter:drop-shadow(0 14px 12px rgba(15,42,77,.22))}
+.pk-scene .t img.w{height:56%}
+.pk-scene .c{max-width:24ch;color:var(--muted)}
+.pk-scene h3,.pk-scene .c{max-width:min(24ch,48%)}
+.soon{margin-top:28px;color:#b9cbdc;font-size:15px}
+.soon b{color:#fff}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}.pk-photo.big{grid-row:auto;min-height:560px}.pk-photo:not(.big){min-height:460px}}
+@media(max-width:520px){.pk-scene{min-height:420px}.pk-scene .stagep{left:8%;right:8%;width:auto;top:5%;bottom:46%}.pk-scene h3,.pk-scene .c{max-width:none}.pk-photo .mini img{height:80px}}
+</style>
+<section class="sec packs" id="packs">
+  <svg class="lv" style="right:-60px;bottom:-40px;width:280px;height:350px;transform:rotate(-24deg);opacity:.7" viewBox="0 0 240 300"><use href="#sprig"/></svg>
+  <div class="wrap" style="position:relative">
+    <div class="sec-head"><div><h2>Les packs routine</h2><p>Les produits qui vont ensemble, à un prix plus bas que séparément.</p></div></div>
+    <div class="pgrid" id="pgrid"></div>
+    <p class="soon"><b>Bientôt :</b> la mousse nettoyante visage rejoint le pack soin visage.</p>
+  </div>
+</section>
+
+<!-- How to order -->
+<style>
+.how{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
+.steps{display:grid;gap:28px;margin-top:40px}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start}
+.step b{font:600 44px/1 Outfit,sans-serif;color:var(--turq-ink)}
+.step h3{font:600 20px/1.2 Figtree,sans-serif}
+.step p{color:var(--muted);margin-top:6px;max-width:44ch}
+.phone{width:min(340px,100%);border-radius:36px;background:var(--navy);padding:12px;box-shadow:0 30px 60px rgba(15,42,77,.22);transform:perspective(1200px) rotateY(-10deg) rotateX(4deg)}
+.screen{border-radius:26px;background:#e9e2d6;padding:18px 14px 22px;min-height:420px;display:flex;flex-direction:column;gap:10px}
+.screen .who{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 12px;font-weight:600;font-size:14.5px}
+.screen .who i{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:600 13px Outfit,sans-serif;font-style:normal}
+.bubble{align-self:flex-end;max-width:92%;background:#d6f8c8;border-radius:14px 4px 14px 14px;padding:10px 12px;font-size:13.5px;line-height:1.45;white-space:pre-line;color:#1b2b20}
+.screen small{text-align:center;color:#6c6457;font-size:13px}
+@media(max-width:860px){.how{grid-template-columns:1fr}.phone{transform:none}}
+</style>
+<section class="sec" id="commander" style="background:var(--porc);overflow:hidden">
+  <div class="wrap how">
+    <div>
+      <h2>Commander en une minute</h2>
+      <p style="color:var(--muted);margin-top:12px">Pas de compte à créer, pas de paiement en ligne.</p>
+      <div class="steps">
+        <div class="step"><b>1</b><div><h3>Ajoutez au panier</h3><p>Un produit, un pack ou les deux. Modifiez les quantités quand vous voulez.</p></div></div>
+        <div class="step"><b>2</b><div><h3>Laissez vos coordonnées</h3><p>Nom, téléphone, gouvernorat et adresse. Quatre champs, c’est tout.</p></div></div>
+        <div class="step"><b>3</b><div><h3>Confirmez la commande</h3><p>Votre commande nous arrive directement sur WhatsApp. On vous appelle pour confirmer la livraison.</p></div></div>
+      </div>
+    </div>
+    <div style="position:relative;justify-self:center"><svg class="lv" style="left:-90px;bottom:-30px;width:200px;height:250px;transform:rotate(-30deg)" viewBox="0 0 240 300"><use href="#sprig"/></svg><svg class="lv" style="right:-70px;top:-30px;width:140px;height:140px;transform:rotate(30deg)" viewBox="0 0 200 200"><use href="#mono"/></svg><div class="phone" style="position:relative" aria-label="Exemple de message de commande sur WhatsApp"><div class="screen">
+      <div class="who"><i>cé</i>Céleste Professional</div>
+      <div class="bubble">Bonjour Céleste Professional, je souhaite commander :
+
+• 1 × Pack Boucles = 49 DT
+• 1 × Sérum Lissant (60 ml) = 22 DT
+
+Total produits : 71 DT
+Paiement à la livraison
+
+Nom : Amira B.
+Gouvernorat : Sfax</div>
+      <small>Exemple de commande reçue</small>
+    </div></div></div>
+  </div>
+</section>
+
+<!-- Social -->
+<style>
+.social .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px;align-items:center}
+.social p.l{color:var(--muted);margin-top:12px;max-width:36ch}
+.sbtns{display:grid;gap:10px;margin-top:28px;max-width:340px}
+.sbtns a{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 18px;border-radius:16px;border:1.5px solid var(--line);text-decoration:none;color:var(--navy);font-weight:600;transition:border-color .2s,background .2s}
+.sbtns a:hover{border-color:var(--navy);background:var(--porc)}
+.sbtns a span{color:var(--muted);font-weight:500;margin-left:auto;font-size:14px}
+.sbtns svg{width:24px;height:24px}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.feed a{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:radial-gradient(70% 70% at 50% 80%,#fff,#e3f1f1 60%,#d3e5ec)}
+.feed img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.feed img.p{object-fit:contain;padding:14%;filter:drop-shadow(0 10px 10px rgba(15,42,77,.18))}
+.feed a:hover img{transform:scale(1.05)}
+.feed a::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(15,42,77,.06)}
+@media(max-width:860px){.social .wrap{grid-template-columns:1fr}.sbtns{max-width:none}}
+</style>
+<section class="sec social" id="suivre">
+  <div class="wrap">
+    <div>
+      <h2>Suivez Céleste</h2>
+      <p class="l">Routines en vidéo, conseils d’utilisation et offres du moment, sur vos réseaux préférés.</p>
+      <div class="sbtns" data-social-big></div>
+    </div>
+    <div class="feed" id="feed"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<style>
+footer{background:var(--deep);color:#b9cbdc;padding:56px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
+footer .logo{color:#fff;align-items:flex-start}
+footer .logo small{padding-left:2px}
+footer p{max-width:36ch;margin-top:14px;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+footer a{color:#fff}
+footer .fsoc{display:flex;gap:8px}footer .fsoc a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08)}footer .fsoc a:hover{background:rgba(255,255,255,.18)}footer .fsoc svg{width:20px;height:20px}
+footer .legal{width:100%;border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:13.5px}
+</style>
+<footer>
+  <div class="wrap">
+    <div><span class="logo"><b>céleste</b><small>PROFESSIONAL</small></span><p>Soins visage et cheveux, fabriqués et vendus directement par la marque.</p></div>
+    <ul><li><a href="#produits">Tous les produits</a></li><li><a href="#packs">Packs routine</a></li><li><a href="#commander">Comment commander</a></li></ul>
+    <ul><li>Livraison partout en Tunisie</li><li>Paiement à la livraison</li><li id="footTel"></li><li>Suivez-nous :</li><li class="fsoc" data-social></li></ul>
+    <div class="legal">© <span id="yr"></span> Céleste Professional</div>
+  </div>
+</footer>
+
+<!-- Product quick view -->
+<style>
+dialog{border:0;padding:0;border-radius:28px;max-width:min(920px,calc(100vw - 32px));width:100%;color:var(--navy);box-shadow:0 30px 80px rgba(10,29,56,.35)}
+dialog::backdrop{background:rgba(10,29,56,.55);backdrop-filter:blur(4px)}
+.qv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.qv .pic{border-radius:0;aspect-ratio:auto;min-height:440px}
+.qv .body{padding:36px 32px;display:flex;flex-direction:column}
+.qv h3{font:600 34px/1.05 Outfit,sans-serif}
+.qv .sz{color:var(--muted);margin-top:8px}
+.qv .d{margin-top:18px;font-size:17px}
+.qv ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.qv li{display:flex;gap:10px;align-items:center}
+.qv li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--turq);flex:none}
+.qv .row{display:flex;align-items:center;gap:16px;margin-top:auto;padding-top:28px}
+.qv .price{font-size:28px;font-weight:700}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;z-index:5;box-shadow:0 2px 10px rgba(15,42,77,.15)}
+.x svg{width:20px;height:20px}
+@media(max-width:700px){.qv{grid-template-columns:1fr}.qv .pic{min-height:300px}.qv .body{padding:24px}}
+</style>
+<dialog id="qv" aria-label="Détails du produit"><button class="x" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="qv" id="qvBody"></div></dialog>
+
+<!-- Cart drawer -->
+<style>
+.drawer{position:fixed;inset:0;z-index:60;visibility:hidden}
+.drawer.open{visibility:visible}
+.drawer .shade{position:absolute;inset:0;background:rgba(10,29,56,.5);opacity:0;transition:opacity .3s}
+.drawer.open .shade{opacity:1}
+.panel{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);background:#fff;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.drawer.open .panel{transform:none}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}
+.ph h2{font-size:28px}
+.ph .x{position:static;box-shadow:none;background:var(--porc)}
+.pb{flex:1;overflow:auto;padding:8px 24px 24px}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line .th{width:64px;height:64px;border-radius:14px;background:var(--porc);display:grid;place-items:center;overflow:hidden}
+.line .th img{height:52px;width:52px;object-fit:contain}
+.line .nm{font-weight:600;line-height:1.25}
+.line .u{color:var(--muted);font-size:14px}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;margin-top:6px}
+.qty button{width:34px;height:34px;border:0;background:none;display:grid;place-items:center;border-radius:50%}
+.qty button:hover{background:var(--porc)}
+.qty svg{width:16px;height:16px}
+.qty span{min-width:22px;text-align:center;font-weight:600}
+.line .t{font-weight:700;text-align:right}
+.rm{display:block;margin:6px 0 0 auto;border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:4px 0}
+.empty{text-align:center;padding:56px 12px;color:var(--muted)}
+.empty h3{font:600 24px/1.1 Outfit,sans-serif;color:var(--navy);margin-bottom:10px}
+.empty .btn{margin-top:22px}
+form.order{margin-top:24px;display:grid;gap:14px}
+form.order h3{font:600 20px/1.2 Figtree,sans-serif}
+.f label{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}
+.f input,.f select{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font-size:16px;background:#fff}
+.f input:focus,.f select:focus{border-color:var(--turq);outline:none;box-shadow:0 0 0 3px rgba(92,198,193,.25)}
+.f.bad input,.f.bad select{border-color:#c6423a}
+.f .err{display:none;color:#b0352e;font-size:13.5px;margin-top:5px}
+.f.bad .err{display:block}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pf{border-top:1px solid var(--line);padding:16px 24px 22px;background:#fff}
+.sum{display:flex;justify-content:space-between;font-size:15px;color:var(--muted)}
+.sum.tot{color:var(--navy);font-weight:700;font-size:20px;margin-top:6px}
+.wa{width:100%;margin-top:14px;min-height:54px;background:#1FA855;color:#fff;font-size:16.5px}
+.wa:hover{background:#18924a}
+.wa svg{width:22px;height:22px}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+.done{text-align:center;padding:48px 8px}
+.done .ic{width:72px;height:72px;border-radius:50%;background:#e2f5f4;color:var(--turq-ink);display:grid;place-items:center;margin:0 auto 18px}
+.done .ic svg{width:34px;height:34px}
+.done h3{font:600 28px/1.1 Outfit,sans-serif}
+.done p{color:var(--muted);margin-top:10px}
+.done .acts{display:grid;gap:10px;margin-top:24px}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+</style>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="shade" data-close></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="dt">
+    <div class="ph"><h2 id="dt">Votre commande</h2><button class="x" data-close aria-label="Fermer le panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="pb" id="pb"></div>
+    <div class="pf" id="pf"></div>
+  </aside>
+</div>
+
+<!-- Toast -->
+<style>
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;z-index:70;background:var(--navy);color:#fff;border-radius:999px;padding:8px 8px 8px 20px;display:flex;gap:14px;align-items:center;box-shadow:0 14px 40px rgba(10,29,56,.3);transition:transform .35s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--turq);color:var(--deep);font-weight:600}
+</style>
+<div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="toastGo">Voir le panier</button></div>
+
+<script>
+{
+// ===== Réglages à changer =====
+// Numéro WhatsApp qui reçoit les commandes, format international sans + ni espaces, ex. "21698123456".
+const WHATSAPP = "21653106229";
+// Envoi direct (sans que le client ouvre WhatsApp) via CallMeBot : mettez la clé reçue du bot.
+// Laissée vide, le site ouvre WhatsApp chez le client avec la commande déjà écrite.
+const CALLMEBOT_KEY = "";
+// Liens des réseaux sociaux (adresse complète). Laissés vides, les boutons mènent à la section "Suivez Céleste".
+const SOCIAL = {
+  instagram: "https://www.instagram.com/celeste.professional/",
+  facebook: "https://www.facebook.com/profile.php?id=61597368543668",
+  tiktok: "https://www.tiktok.com/@cleste.profession"
+};
+// =============================
+
+const P = [
+  {id:"gel-nettoyant",name:"Gel Nettoyant Visage",cat:"visage",size:"200 ml",price:27,tag:"Peau mixte à grasse",d:"Purifie et matifie la peau mixte à grasse, en douceur.",pts:["pH physiologique 5,5","À l’acide lactique","Sans sulfate ni paraben"]},
+  {id:"creme-hydratante",name:"Crème Hydratante Visage",cat:"visage",size:"50 ml",price:27,tag:"Soin quotidien",d:"Hydrate et nourrit la peau mixte à grasse au quotidien.",pts:["Vitamines E et B3","Riche en glycérine","Texture pour peau mixte à grasse"]},
+  {id:"serum-lissant",name:"Sérum Lissant",cat:"cheveux",size:"60 ml",price:22,tag:"Sans rinçage",d:"Lisse, fait briller et protège la fibre de la chaleur.",pts:["À la vitamine E","Protection thermique","Tous types de cheveux"]},
+  {id:"creme-coiffante",name:"Crème Coiffante",cat:"cheveux",size:"150 ml",price:22,wide:1,tag:"Styling cream",d:"Coiffe avec une tenue naturelle et calme les frisottis.",pts:["Tenue naturelle","Anti-frisottis","Souplesse et brillance"]},
+  {id:"shampooing-curly",name:"Shampooing Curly",cat:"boucles",size:"360 ml",price:17,tag:"Cheveux bouclés",d:"Nettoie en douceur, hydrate et facilite le démêlage.",pts:["Redessine les boucles","Démêlage facilité","Sans sulfate ni paraben"]},
+  {id:"spray-curly",img:"spray-rodha",name:"Spray Curly",cat:"boucles",size:"200 ml",price:19,tag:"Sans rinçage",d:"Réveille et sublime la forme naturelle des boucles entre deux lavages.",pts:["Soin sans rinçage","Ravive les boucles","Sans sulfate ni paraben"]},
+  {id:"creme-boucle",name:"Crème Bouclante",cat:"boucles",size:"200 ml",price:24,tag:"Huile de ricin",d:"Définit et maintient les boucles, à l’huile de ricin.",pts:["À l’huile de ricin","Définit les boucles","Maintient la forme"]}
+];
+const K = [
+  {id:"pack-visage",name:"Pack Soin Visage",items:["gel-nettoyant","creme-hydratante"],price:45,c:"Gel nettoyant + crème hydratante. Nettoyer, puis hydrater : la routine visage en deux gestes."},
+  {id:"duo-cheveux",name:"Duo Cheveux",items:["serum-lissant","creme-coiffante"],price:39,c:"Crème coiffante + sérum lissant. Coiffer, discipliner et faire briller."},
+  {id:"pack-boucles",name:"Pack Boucles",items:["shampooing-curly","spray-curly","creme-boucle"],price:49,c:"Shampooing, spray et crème bouclante. Laver, raviver et définir les boucles."}
+];
+const byId = {};
+P.forEach(p=>{p.src="img/"+(p.img||p.id)+".webp";byId[p.id]=p});
+K.forEach(k=>{k.old=k.items.reduce((s,i)=>s+byId[i].price,0);k.src=byId[k.items[0]].src;k.size=k.items.length+" produits";byId[k.id]=k});
+const dt = n => n.toLocaleString("fr-FR",{maximumFractionDigits:3})+" DT";
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = s => document.querySelector(s);
+const cartIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>';
+$("#yr").textContent = new Date().getFullYear();
+
+// ---------- Cart state ----------
+let cart = {};
+try{cart = JSON.parse(localStorage.getItem("celeste-cart-v1")||"{}")||{}}catch(e){cart={}}
+for(const k in cart){if(!byId[k]||!(cart[k]>0))delete cart[k]}
+const save = ()=>{try{localStorage.setItem("celeste-cart-v1",JSON.stringify(cart))}catch(e){}};
+const count = ()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const total = ()=>Object.entries(cart).reduce((s,[k,q])=>s+byId[k].price*q,0);
+
+function add(id,btn){
+  cart[id]=(cart[id]||0)+1; save(); renderCart();
+  const cb=$("#cartBtn"); cb.classList.remove("bump"); void cb.offsetWidth; cb.classList.add("bump");
+  toast(byId[id].name+" ajouté");
+  if(btn&&btn.classList.contains("add")){const o=btn.innerHTML;btn.classList.add("ok");btn.textContent="Ajouté";setTimeout(()=>{btn.classList.remove("ok");btn.innerHTML=o},1300)}
+}
+let tt;
+function toast(t){$("#toastTxt").textContent=t;const el=$("#toast");el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),2600)}
+$("#toastGo").onclick=()=>{$("#toast").classList.remove("show");openCart()};
+
+// ---------- Social ----------
+const NETS=[["instagram","Instagram","i-ig"],["facebook","Facebook","i-fb"],["tiktok","TikTok","i-tt"],["whatsapp","WhatsApp","i-wa"]];
+const PHONE=WHATSAPP.replace(/^(216)(\d{2})(\d{3})(\d{3})$/,"+$1 $2 $3 $4");
+if(WHATSAPP)SOCIAL.whatsapp="https://wa.me/"+WHATSAPP;
+$("#footTel").innerHTML=`<a href="tel:+${WHATSAPP}">${PHONE}</a>`;
+const href=k=>SOCIAL[k]?esc(SOCIAL[k]):"#suivre";
+const ext=k=>SOCIAL[k]?' target="_blank" rel="noopener"':"";
+document.querySelectorAll("[data-social]").forEach(el=>el.innerHTML=NETS.map(([k,l,i])=>`<a href="${href(k)}"${ext(k)} aria-label="${l}"><svg aria-hidden="true"><use href="#${i}"/></svg></a>`).join(""));
+document.querySelector("[data-social-big]").innerHTML=NETS.map(([k,l,i])=>`<a href="${href(k)}"${ext(k)}><svg aria-hidden="true"><use href="#${i}"/></svg>${l}<span>${k==="whatsapp"?PHONE:"Céleste Professional"}</span></a>`).join("");
+const FEED=[["femme-cheveux","Cheveux longs et brillants",0],["serum-lissant","Sérum Lissant",1],["femme-boucles","Boucles définies",0],["creme-hydratante","Crème Hydratante Visage",1],["femme-creme","Routine visage",0],["spray-rodha","Spray Curly",1]];
+$("#feed").innerHTML=FEED.map(([f,a,p])=>`<a href="${href("instagram")}"${ext("instagram")} aria-label="${a} sur Instagram"><img class="${p?"p":""}" src="img/${f}.webp" alt="${a}" loading="lazy"></a>`).join("");
+
+// ---------- Product grid ----------
+const card = (p,i) => `<article class="card" data-cat="${p.cat}">
+  <button class="pic" data-open="${p.id}" aria-label="Voir ${esc(p.name)}"><span class="tilt"><span class="disc"></span><svg class="lf${i%2?" r":""}" viewBox="0 0 160 60" aria-hidden="true"><use href="#leaf"/></svg><span class="tag">${esc(p.tag)}</span><img src="${p.src}" alt="${esc(p.name)} Céleste Professional, ${p.size}" loading="lazy"></span></button>
+  <h3>${esc(p.name)}</h3><p class="d">${esc(p.d)}</p>
+  <div class="row"><span class="price">${dt(p.price)}</span><span class="sz">${p.size}</span><button class="add" data-add="${p.id}">${cartIc}Ajouter</button></div>
+</article>`;
+$("#grid").innerHTML = P.map(card).join("")+`<a class="promo" href="#packs" data-cat="promo"><b>Moins cher en pack</b><span>Visage, cheveux ou boucles : jusqu’à 11 DT d’économie sur la routine complète.</span><em>Voir les packs</em></a>`;
+
+function filter(f){
+  document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));
+  document.querySelectorAll("#grid [data-cat]").forEach(c=>c.hidden=!(f==="tout"||c.dataset.cat===f));
+}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)filter(b.dataset.f)});
+document.querySelectorAll("nav.main a[data-filter]").forEach(a=>a.addEventListener("click",()=>filter(a.dataset.filter)));
+
+// ---------- Packs ----------
+const pos = {2:[[8,-10,0],[46,10,40]],3:[[0,-12,0],[32,0,30],[62,12,10]]};
+const priceRow = k=>`<div class="row"><span class="price">${dt(k.price)}</span><span class="old">${dt(k.old)}</span><span class="save">−${dt(k.old-k.price)}</span><button class="add" data-add="${k.id}">${cartIc}Ajouter le pack</button></div>`;
+const photos = {"pack-visage":["femme-creme","Femme appliquant une crème sur sa joue"],"pack-boucles":["femme-boucles","Femme aux cheveux bouclés bien définis"]};
+$("#pgrid").innerHTML = K.map((k,n)=>{
+  const ph=photos[k.id];
+  if(ph) return `<article class="pk pk-photo${n===0?" big":""}"><img class="bg" src="img/${ph[0]}.webp" alt="${ph[1]}" loading="lazy">
+    <div class="mini">${k.items.map(i=>`<img src="${byId[i].src}" alt="${esc(byId[i].name)}">`).join("")}</div>
+    <h3>${esc(k.name)}</h3><p class="c">${esc(k.c)}</p>${priceRow(k)}</article>`;
+  const L=pos[k.items.length];
+  const imgs=k.items.map((i,m)=>`<img class="${byId[i].wide?"w":""}" src="${byId[i].src}" alt="${esc(byId[i].name)}" style="left:${L[m][0]}%;transform:translateZ(${L[m][2]}px) rotateY(${L[m][1]}deg)" loading="lazy">`).join("");
+  return `<article class="pk pk-scene">
+    <svg class="lv" style="left:52%;top:2%;width:150px;height:190px;transform:rotate(-30deg);opacity:.95" viewBox="0 0 240 300"><use href="#sprig"/></svg>
+    <span class="drop" style="right:12%;bottom:31%;width:14px;height:14px;z-index:2"></span><span class="drop" style="right:9%;bottom:34%;width:8px;height:8px;z-index:2"></span>
+    <div class="stagep"><div class="t">${imgs}</div></div>
+    <h3>${esc(k.name)}</h3><p class="c">${esc(k.c)}</p>${priceRow(k)}</article>`;
+}).join("");
+
+// ---------- 3D tilt (follows the pointer) ----------
+const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+function tilt(host,inner,amt){
+  if(!fine||still)return;
+  host.addEventListener("pointermove",e=>{const r=host.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;inner.style.transform=`rotateY(${x*amt}deg) rotateX(${-y*amt}deg)`});
+  host.addEventListener("pointerleave",()=>inner.style.transform="");
+}
+document.querySelectorAll(".pic").forEach(h=>tilt(h,h.querySelector(".tilt"),16));
+document.querySelectorAll(".pk-scene").forEach(h=>tilt(h,h.querySelector(".t"),12));
+
+// ---------- Quick view ----------
+const qv=$("#qv");
+function openQV(id){
+  const p=byId[id];
+  $("#qvBody").innerHTML=`<div class="pic"><span class="tilt"><span class="disc"></span><img src="${p.src}" alt="${esc(p.name)}"></span></div>
+  <div class="body"><h3>${esc(p.name)}</h3><p class="sz">${p.size}</p><p class="d">${esc(p.d)}</p><ul>${p.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+  <div class="row"><span class="price">${dt(p.price)}</span><button class="btn btn-navy" data-add="${p.id}" data-closeqv>Ajouter au panier</button></div></div>`;
+  const h=qv.querySelector(".pic");tilt(h,h.querySelector(".tilt"),18);
+  if(qv.showModal)qv.showModal();else qv.setAttribute("open","");
+}
+qv.addEventListener("click",e=>{if(e.target===qv||e.target.closest("[data-close]"))qv.close()});
+
+// ---------- Global clicks ----------
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-add]");
+  if(a){add(a.dataset.add,a);if(a.hasAttribute("data-closeqv"))qv.close();return}
+  const o=e.target.closest("[data-open]");
+  if(o){openQV(o.dataset.open)}
+});
+
+// ---------- Hero orbit ----------
+const stage=$("#stage");
+const orbs=P.map((p,i)=>{const b=document.createElement("button");b.className="orb";b.setAttribute("aria-label",p.name+", "+dt(p.price));b.innerHTML=`<img src="${p.src}" alt="">`;b.dataset.i=i;stage.appendChild(b);return b});
+const N=P.length, STEP=2*Math.PI/N;
+let rot=0,target=0,front=0,anim=0,W=0,H=0;
+function measure(){W=stage.clientWidth;H=stage.clientHeight}
+function layout(){
+  const rx=W*.4, base=H*.76, ry=H*.12, bw0=Math.min(W*.26,H*.4), bh0=H*.6;
+  let best=-2;
+  orbs.forEach((o,i)=>{
+    const a=i*STEP+rot, z=Math.cos(a), t=(z+1)/2, s=.5+.5*t;
+    const x=Math.sin(a)*rx, y=base-(1-t)*ry*2;
+    const wide=P[i].wide, bw=wide?bw0*2:bw0, bh=wide?bh0*.62:bh0;
+    o.style.width=bw+"px";o.style.height=bh+"px";
+    o.style.transform=`translate(${x-bw/2}px,${y-bh}px) scale(${s}) rotateY(${-Math.sin(a)*24}deg)`;
+    o.style.zIndex=Math.round(t*100)+1;
+    o.style.filter=`brightness(${.45+.55*t}) saturate(${.6+.4*t})`;
+    o.tabIndex=-1;
+    if(z>best){best=z;front=i}
+  });
+  orbs[front].tabIndex=0;
+  const p=P[front];$("#capName").textContent=p.name;$("#capSize").textContent=p.size;$("#capPrice").textContent=dt(p.price);
+}
+function go(t){target=t;if(still){rot=t;layout();return}if(!anim)anim=requestAnimationFrame(tick)}
+function tick(){rot+=(target-rot)*.09;if(Math.abs(target-rot)<.0008)rot=target;layout();anim=rot!==target?requestAnimationFrame(tick):0}
+const snapTo=i=>{const cur=Math.round(-target/STEP);let d=((i-cur)%N+N)%N;if(d>N/2)d-=N;go(-(cur+d)*STEP)};
+$("#next").onclick=()=>{pause();go(Math.round(target/STEP)*STEP-STEP)};
+$("#prev").onclick=()=>{pause();go(Math.round(target/STEP)*STEP+STEP)};
+$("#capAdd").onclick=e=>add(P[front].id,e.currentTarget);
+stage.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();$("#next").click()}if(e.key==="ArrowLeft"){e.preventDefault();$("#prev").click()}});
+// drag
+let dx=null,startRot=0,moved=0;
+stage.addEventListener("pointerdown",e=>{if(e.target.closest("button:not(.orb)"))return;dx=e.clientX;startRot=target;moved=0;stage.classList.add("drag");pause()});
+addEventListener("pointermove",e=>{if(dx===null)return;const d=e.clientX-dx;moved=Math.max(moved,Math.abs(d));target=startRot+d/W*Math.PI*1.4;rot=target;layout()});
+addEventListener("pointerup",()=>{if(dx===null)return;dx=null;stage.classList.remove("drag");go(Math.round(target/STEP)*STEP)});
+stage.addEventListener("click",e=>{const o=e.target.closest(".orb");if(!o||moved>6)return;const i=+o.dataset.i;if(i===front)openQV(P[i].id);else{pause();snapTo(i)}});
+// autoplay: one gentle turn every few seconds, stops on any interaction
+let auto=null,idle;
+function play(){if(still||auto)return;auto=setInterval(()=>{if(!document.hidden)go(Math.round(target/STEP)*STEP-STEP)},3400)}
+function pause(){clearInterval(auto);auto=null;clearTimeout(idle);idle=setTimeout(play,9000)}
+stage.addEventListener("pointerenter",()=>{clearInterval(auto);auto=null});
+stage.addEventListener("pointerleave",()=>{if(dx===null)pause()});
+const ro=new ResizeObserver(()=>{measure();layout()});ro.observe(stage);
+measure();layout();play();
+
+// ---------- Drawer ----------
+const dr=$("#drawer");let lastFocus=null,doneState=false;
+function openCart(){$("#toast").classList.remove("show");lastFocus=document.activeElement;dr.classList.add("open");dr.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";setTimeout(()=>dr.querySelector(".ph .x").focus(),50)}
+function closeCart(){dr.classList.remove("open");dr.setAttribute("aria-hidden","true");document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
+$("#cartBtn").onclick=openCart;
+dr.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeCart()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&dr.classList.contains("open"))closeCart()});
+
+const GOV=["Ariana","Béja","Ben Arous","Bizerte","Gabès","Gafsa","Jendouba","Kairouan","Kasserine","Kébili","Le Kef","Mahdia","La Manouba","Médenine","Monastir","Nabeul","Sfax","Sidi Bouzid","Siliana","Sousse","Tataouine","Tozeur","Tunis","Zaghouan"];
+let form={nom:"",tel:"",gov:"",adr:""};
+try{Object.assign(form,JSON.parse(localStorage.getItem("celeste-form-v1")||"{}"))}catch(e){}
+const waIc='<svg aria-hidden="true"><use href="#i-wa"/></svg>';
+const minus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>';
+
+function renderCart(){
+  $("#cartCount").textContent=count();
+  if(doneState)return;
+  const ids=Object.keys(cart);
+  if(!ids.length){
+    $("#pb").innerHTML=`<div class="empty"><h3>Votre panier est vide</h3><p>Ajoutez un produit ou un pack pour commander.</p><a class="btn btn-navy" href="#produits" data-close>Voir les produits</a></div>`;
+    $("#pf").innerHTML="";return;
+  }
+  $("#pb").innerHTML=ids.map(id=>{const p=byId[id],q=cart[id];return `<div class="line"><div class="th"><img src="${p.src}" alt=""></div>
+    <div><div class="nm">${esc(p.name)}</div><div class="u">${dt(p.price)} · ${p.size}</div>
+    <div class="qty"><button data-q="${id}" data-d="-1" aria-label="Retirer un ${esc(p.name)}">${minus}</button><span aria-live="polite">${q}</span><button data-q="${id}" data-d="1" aria-label="Ajouter un ${esc(p.name)}">${cartIc}</button></div></div>
+    <div><div class="t">${dt(p.price*q)}</div><button class="rm" data-rm="${id}">Retirer</button></div></div>`}).join("")+
+  `<form class="order" id="order" novalidate><h3>Informations de livraison</h3>
+    <div class="f" id="f-nom"><label for="nom">Nom et prénom</label><input id="nom" name="nom" autocomplete="name" placeholder="Votre nom" value="${esc(form.nom)}"><div class="err">Indiquez votre nom.</div></div>
+    <div class="two">
+    <div class="f" id="f-tel"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="XX XXX XXX" value="${esc(form.tel)}"><div class="err">8 chiffres, ex. 98 123 456.</div></div>
+    <div class="f" id="f-gov"><label for="gov">Gouvernorat</label><select id="gov" name="gov"><option value="">Choisir</option>${GOV.map(g=>`<option${g===form.gov?" selected":""}>${g}</option>`).join("")}</select><div class="err">Choisissez votre gouvernorat.</div></div>
+    </div>
+    <input class="sr" tabindex="-1" autocomplete="off" name="site" id="hp" aria-hidden="true">
+    <div class="f" id="f-adr"><label for="adr">Adresse de livraison</label><input id="adr" name="adr" autocomplete="street-address" placeholder="Ville, rue, repère" value="${esc(form.adr)}"><div class="err">Indiquez votre adresse.</div></div>
+  </form>`;
+  $("#pf").innerHTML=`<div class="sum"><span>Livraison</span><span>confirmée sur WhatsApp</span></div>
+    <div class="sum tot"><span>Total produits</span><span>${dt(total())}</span></div>
+    ${DIRECT?`<button type="button" class="btn wa" id="waBtn" style="background:var(--navy)">Confirmer la commande</button>`:`<a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">${waIc}Commander sur WhatsApp</a>`}
+    <p class="note">Paiement à la livraison. Rien n’est payé en ligne.</p>`;
+  const f=$("#order");
+  f.addEventListener("input",e=>{form[e.target.name]=e.target.value;e.target.closest(".f").classList.remove("bad");try{localStorage.setItem("celeste-form-v1",JSON.stringify(form))}catch(x){};link()});
+  f.addEventListener("submit",e=>e.preventDefault());
+  $("#waBtn").addEventListener("click",submit);
+  link();
+}
+const telOk=t=>/^[2-9]\d{7}$/.test(t.replace(/\D/g,"").replace(/^216(?=\d{8}$)/,""));
+function msg(){
+  const lines=Object.entries(cart).map(([id,q])=>`• ${q} × ${byId[id].name} (${byId[id].size}) = ${dt(byId[id].price*q)}`);
+  return ["Bonjour Céleste Professional, je souhaite commander :","",...lines,"",`Total produits : ${dt(total())}`,"Paiement à la livraison","",`Nom : ${form.nom.trim()}`,`Téléphone : ${form.tel.trim()}`,`Gouvernorat : ${form.gov}`,`Adresse : ${form.adr.trim()}`].join("\n");
+}
+const DIRECT=!!(CALLMEBOT_KEY&&WHATSAPP);
+const waUrl=()=>"https://wa.me/"+WHATSAPP.replace(/\D/g,"")+"?text="+encodeURIComponent(msg());
+const botUrl=()=>"https://api.callmebot.com/whatsapp.php?phone=%2B"+WHATSAPP.replace(/\D/g,"")+"&apikey="+encodeURIComponent(CALLMEBOT_KEY)+"&text="+encodeURIComponent("Nouvelle commande site\n\n"+msg());
+function link(){const b=$("#waBtn");if(b&&!DIRECT)b.href=waUrl()}
+function submit(e){
+  const bad=[];
+  if(form.nom.trim().length<2)bad.push("nom");
+  if(!telOk(form.tel))bad.push("tel");
+  if(!form.gov)bad.push("gov");
+  if(form.adr.trim().length<4)bad.push("adr");
+  ["nom","tel","gov","adr"].forEach(k=>$("#f-"+k).classList.toggle("bad",bad.includes(k)));
+  if(bad.length){e.preventDefault();$("#"+bad[0]).focus();return}
+  if(DIRECT){
+    e.preventDefault();
+    if(($("#hp")||{}).value)return;
+    let last=0;try{last=+localStorage.getItem("celeste-last-order")||0}catch(x){}
+    if(Date.now()-last<60000){toast("Commande déjà envoyée, patientez une minute.");return}
+    const b=$("#waBtn");b.disabled=true;b.textContent="Envoi en cours…";
+    fetch(botUrl(),{mode:"no-cors"}).then(()=>{try{localStorage.setItem("celeste-last-order",Date.now())}catch(x){}done(true)}).catch(()=>done(false));
+    return;
+  }
+  link();
+  setTimeout(()=>done(false,true),300);
+}
+function done(sent,opened){
+  doneState=true;
+  const url=waUrl();
+  const head=sent?`<h3>Commande envoyée</h3><p>Merci ${esc(form.nom.trim().split(" ")[0])} ! Nous avons bien reçu votre commande de ${dt(total())}. On vous appelle au ${esc(form.tel)} pour confirmer la livraison.</p>`
+    :opened?`<h3>Commande prête</h3><p>WhatsApp s’est ouvert avec votre commande. Envoyez le message pour la confirmer.</p>`
+    :`<h3>Envoi impossible</h3><p>La connexion a échoué. Envoyez votre commande par WhatsApp, elle est déjà écrite.</p>`;
+  $("#pb").innerHTML=`<div class="done"><div class="ic"${sent||opened?"":' style="background:#fbebeb;color:#b0352e"'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">${sent||opened?'<path d="M5 12.5l4.5 4.5L19 7.5"/>':'<path d="M12 7v6M12 17h.01"/>'}</svg></div>${head}
+    <div class="acts">${sent?"":`<a class="btn wa" href="${esc(url)}" target="_blank" rel="noopener">${waIc}${opened?"Rouvrir WhatsApp":"Envoyer par WhatsApp"}</a>`}<button class="btn btn-navy" id="newOrder">${sent?"Continuer mes achats":"J’ai envoyé ma commande"}</button>${sent?"":`<button class="btn" style="background:var(--porc)" id="backCart">Modifier la commande</button>`}</div></div>`;
+  $("#pf").innerHTML="";
+  $("#newOrder").onclick=()=>{cart={};save();doneState=false;renderCart();closeCart();toast("Merci ! On vous contacte pour la livraison.")};
+  const bc=$("#backCart");if(bc)bc.onclick=()=>{doneState=false;renderCart()};
+}
+$("#pb").addEventListener("click",e=>{
+  const q=e.target.closest("[data-q]");if(q){const id=q.dataset.q;cart[id]=(cart[id]||0)+ +q.dataset.d;if(cart[id]<=0)delete cart[id];save();renderCart();return}
+  const r=e.target.closest("[data-rm]");if(r){delete cart[r.dataset.rm];save();renderCart()}
+});
+renderCart();
+}
+</script>
+</body>
+</html>

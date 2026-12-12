@@ -1,0 +1,80 @@
+---
+// Catalog listing page (/produits) with interactive category filters, ItemList + BreadcrumbList JSON-LD.
+import CategoryFilter from "../../components/product/CategoryFilter.astro";
+import ProductGrid from "../../components/product/ProductGrid.astro";
+import Breadcrumb from "../../components/ui/Breadcrumb.astro";
+import { site } from "../../data/site";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getProducts } from "../../lib/catalog";
+import { absoluteUrl, withBase } from "../../lib/format";
+import { breadcrumbJsonLd, itemListJsonLd } from "../../lib/seo";
+
+const products = getProducts();
+const siteOrigin = (Astro.site?.toString() || site.url).replace(/\/+$/, "");
+
+const schemas = [
+  itemListJsonLd(
+    products.map((p) => ({
+      name: p.name,
+      url: absoluteUrl(siteOrigin, withBase(`/produits/${p.slug}`)),
+    })),
+  ),
+  breadcrumbJsonLd(
+    [
+      { name: "Accueil", path: "/" },
+      { name: "Produits", path: "/produits" },
+    ],
+    siteOrigin,
+  ),
+];
+---
+
+<BaseLayout
+  title="Produits visage et cheveux"
+  description="Découvrez les 7 soins visage, cheveux et boucles Céleste Professional. Commande directe sur WhatsApp, paiement à la livraison partout en Tunisie."
+  path="/produits"
+  schemas={schemas}
+>
+  <section class="sec">
+    <div class="wrap">
+      <Breadcrumb
+        items={[
+          { name: "Accueil", path: "/" },
+          { name: "Produits", path: "/produits" },
+        ]}
+      />
+      <div class="head">
+        <div>
+          <h1>Tous nos soins</h1>
+          <p class="lead">
+            Fabriqués et vendus directement par Céleste Professional. Choisissez
+            votre routine visage, cheveux ou boucles et payez à la livraison.
+          </p>
+        </div>
+        <CategoryFilter />
+      </div>
+      <ProductGrid products={products} showPromo={true} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin: 20px 0 40px;
+  }
+
+  h1 {
+    font-size: clamp(32px, 4.4vw, 52px);
+  }
+
+  .lead {
+    color: var(--muted);
+    max-width: 52ch;
+    margin-top: 12px;
+  }
+</style>

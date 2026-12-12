@@ -1,0 +1,125 @@
+---
+// Dynamic product detail page (/produits/[slug]) with gallery, specs, usage steps, related products, and Product + Breadcrumb JSON-LD.
+import ProductGallery from "../../components/product/ProductGallery.astro";
+import ProductGrid from "../../components/product/ProductGrid.astro";
+import ProductInfo from "../../components/product/ProductInfo.astro";
+import Breadcrumb from "../../components/ui/Breadcrumb.astro";
+import { site } from "../../data/site";
+import type { Product } from "../../data/types";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  getPackForProduct,
+  getPackSavings,
+  getProducts,
+  getRelatedProducts,
+} from "../../lib/catalog";
+import { absoluteUrl, formatPrice, withBase } from "../../lib/format";
+import { getOptimizedSrc, getProductImage } from "../../lib/images";
+import { breadcrumbJsonLd, productJsonLd } from "../../lib/seo";
+
+export function getStaticPaths() {
+  return getProducts().map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const siteOrigin = (Astro.site?.toString() || site.url).replace(/\/+$/, "");
+const pagePath = `/produits/${product.slug}`;
+const pageUrl = absoluteUrl(siteOrigin, withBase(pagePath));
+const imageSrc = await getOptimizedSrc(getProductImage(product.image), 800);
+const absoluteImageUrl = imageSrc.startsWith("http")
+  ? imageSrc
+  : absoluteUrl(siteOrigin, imageSrc);
+
+const pack = getPackForProduct(product.slug);
+const packSavings = pack ? getPackSavings(pack) : 0;
+const related = getRelatedProducts(product, 3);
+
+const schemas = [
+  productJsonLd(product, [absoluteImageUrl], pageUrl),
+  breadcrumbJsonLd(
+    [
+      { name: "Accueil", path: "/" },
+      { name: "Produits", path: "/produits" },
+      { name: product.name, path: pagePath },
+    ],
+    siteOrigin,
+  ),
+];
+
+const metaDesc = `${product.name} (${product.size}) à ${formatPrice(product.price)}. ${product.short} Paiement à la livraison partout en Tunisie.`;
+---
+
+<BaseLayout
+  title={`${product.name} ${product.size}`}
+  description={metaDesc}
+  path={pagePath}
+  ogType="product"
+  ogImage={`/og/${product.slug}.png`}
+  schemas={schemas}
+>
+  <section class="sec detail">
+    <div class="wrap">
+      <Breadcrumb
+        items={[
+          { name: "Accueil", path: "/" },
+          { name: "Produits", path: "/produits" },
+          { name: product.name, path: pagePath },
+        ]}
+      />
+      <div class="layout">
+        <ProductGallery product={product} />
+        <ProductInfo product={product} pack={pack} packSavings={packSavings} />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec related">
+    <div class="wrap">
+      <h2>À découvrir aussi</h2>
+      <div class="rel-grid">
+        <ProductGrid products={related} showPromo={false} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initTilt } from "../../scripts/tilt";
+  initTilt();
+</script>
+
+<style>
+  .detail {
+    padding-top: 36px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 48px;
+    align-items: start;
+    margin-top: 24px;
+  }
+
+  .related {
+    background: var(--porc);
+  }
+
+  .rel-grid {
+    margin-top: 32px;
+  }
+
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+</style>

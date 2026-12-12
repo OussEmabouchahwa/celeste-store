@@ -1,0 +1,118 @@
+---
+// Renders a pack card either as a lifestyle photo card with product thumbnails or a 3D product scene.
+// Props: pack (Pack), big? (boolean, spans 2 rows on desktop bento grid)
+import { Picture } from "astro:assets";
+import type { Pack } from "../../data/types";
+import {
+  getPackItems,
+  getPackOldPrice,
+  getPackSavings,
+} from "../../lib/catalog";
+import { formatPrice, withBase } from "../../lib/format";
+import { getLifestyleImage, getProductImage } from "../../lib/images";
+import AddToCart from "../ui/AddToCart.astro";
+import Drop from "../ui/Drop.astro";
+import Leaf from "../ui/Leaf.astro";
+import "./pack-card.css";
+
+interface Props {
+  pack: Pack;
+  big?: boolean;
+}
+
+const { pack, big = false } = Astro.props;
+const items = getPackItems(pack);
+const oldPrice = getPackOldPrice(pack);
+const savings = getPackSavings(pack);
+const packHref = withBase(`/packs/${pack.slug}`);
+
+const positions: Record<number, Array<[number, number, number]>> = {
+  2: [
+    [8, -10, 0],
+    [46, 10, 40],
+  ],
+  3: [
+    [0, -12, 0],
+    [32, 0, 30],
+    [62, 12, 10],
+  ],
+};
+const sceneLayout = positions[items.length] || positions[2];
+const lifestyleMeta = pack.photo ? getLifestyleImage(pack.photo) : null;
+---
+
+{
+  lifestyleMeta ? (
+    <article class={`pk pk-photo${big ? " big" : ""}`}>
+      <Picture
+        src={lifestyleMeta}
+        formats={["avif", "webp"]}
+        widths={[480, 760]}
+        sizes="(max-width: 900px) 100vw, 620px"
+        alt={pack.photoAlt}
+        class="bg"
+        loading="lazy"
+      />
+      <div class="mini" aria-hidden="true">
+        {items.map((item) => (
+          <Picture
+            src={getProductImage(item.image)}
+            formats={["avif", "webp"]}
+            widths={[120, 200]}
+            sizes="110px"
+            alt=""
+            loading="lazy"
+          />
+        ))}
+      </div>
+      <h3>
+        <a href={packHref}>{pack.name}</a>
+      </h3>
+      <p class="c">{pack.short}</p>
+      <div class="row">
+        <span class="price">{formatPrice(pack.price)}</span>
+        <span class="old">{formatPrice(oldPrice)}</span>
+        <span class="save">−{formatPrice(savings)}</span>
+        <AddToCart slug={pack.slug} label="Ajouter le pack" variant="turq" />
+      </div>
+    </article>
+  ) : (
+    <article class="pk pk-scene">
+      <Leaf
+        variant="sprig"
+        style="left:52%;top:2%;width:150px;height:190px;transform:rotate(-30deg);opacity:.95"
+      />
+      <Drop style="right:12%;bottom:31%;width:14px;height:14px;z-index:2" />
+      <Drop style="right:9%;bottom:34%;width:8px;height:8px;z-index:2" />
+      <div class="stagep" aria-hidden="true">
+        <div class="t">
+          {items.map((item, idx) => {
+            const [left, rotY, z] = sceneLayout[idx] || [0, 0, 0];
+            return (
+              <Picture
+                src={getProductImage(item.image)}
+                formats={["avif", "webp"]}
+                widths={[200, 360]}
+                sizes="220px"
+                alt=""
+                class={item.wide ? "w" : ""}
+                style={`left:${left}%;transform:translateZ(${z}px) rotateY(${rotY}deg)`}
+                loading="lazy"
+              />
+            );
+          })}
+        </div>
+      </div>
+      <h3>
+        <a href={packHref}>{pack.name}</a>
+      </h3>
+      <p class="c">{pack.short}</p>
+      <div class="row">
+        <span class="price">{formatPrice(pack.price)}</span>
+        <span class="old">{formatPrice(oldPrice)}</span>
+        <span class="save">−{formatPrice(savings)}</span>
+        <AddToCart slug={pack.slug} label="Ajouter le pack" variant="navy" />
+      </div>
+    </article>
+  )
+}

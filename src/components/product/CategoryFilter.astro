@@ -1,0 +1,61 @@
+---
+// Renders accessible category filter chips (Tout, Visage, Cheveux, Boucles) and filters #grid cards client-side.
+---
+
+<div class="chips" role="group" aria-label="Filtrer les produits" id="chips">
+  <button type="button" data-f="tout" aria-pressed="true">Tout</button>
+  <button type="button" data-f="visage" aria-pressed="false">Visage</button>
+  <button type="button" data-f="cheveux" aria-pressed="false">Cheveux</button>
+  <button type="button" data-f="boucles" aria-pressed="false">Boucles</button>
+</div>
+
+<script>
+  const chips = document.getElementById("chips");
+  const grid = document.getElementById("grid");
+
+  function applyFilter(cat: string): void {
+    const valid = ["tout", "visage", "cheveux", "boucles"].includes(cat)
+      ? cat
+      : "tout";
+    chips?.querySelectorAll<HTMLButtonElement>("button").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.f === valid));
+    });
+    grid?.querySelectorAll<HTMLElement>("[data-cat]").forEach((card) => {
+      card.hidden = !(valid === "tout" || card.dataset.cat === valid);
+    });
+  }
+
+  chips?.addEventListener("click", (event) => {
+    const btn = (
+      event.target as HTMLElement | null
+    )?.closest<HTMLButtonElement>("button");
+    if (btn?.dataset.f) applyFilter(btn.dataset.f);
+  });
+
+  const initialCat = new URLSearchParams(window.location.search).get("cat");
+  if (initialCat) applyFilter(initialCat);
+</script>
+
+<style>
+  .chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .chips button {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .chips button[aria-pressed="true"] {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+</style>

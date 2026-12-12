@@ -1,0 +1,30 @@
+---
+// Renders a decorative glass water droplet near products.
+// Props: style (positioning and size inline CSS), class?
+interface Props {
+  style: string;
+  class?: string;
+}
+
+const { style, class: className = "" } = Astro.props;
+---
+
+<span class={`drop ${className}`} style={style} aria-hidden="true"></span>
+
+<style>
+  .drop {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at 34% 30%,
+      #fff 0 14%,
+      rgba(255, 255, 255, 0.45) 26%,
+      rgba(160, 225, 222, 0.18) 62%,
+      rgba(255, 255, 255, 0.55) 100%
+    );
+    box-shadow:
+      inset -2px -3px 6px rgba(10, 29, 56, 0.18),
+      0 5px 10px rgba(10, 29, 56, 0.18);
+  }
+</style>

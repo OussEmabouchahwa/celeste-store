@@ -1,0 +1,100 @@
+---
+// Renders the tilted WhatsApp phone mockup illustrating a sample Céleste Professional order message.
+import { site } from "../../data/site";
+import { getPack, getProduct } from "../../lib/catalog";
+import { formatPrice } from "../../lib/format";
+
+const samplePack = getPack("pack-boucles");
+const sampleProduct = getProduct("serum-lissant");
+const sampleTotal = (samplePack?.price ?? 0) + (sampleProduct?.price ?? 0);
+---
+
+<div class="phone" aria-label="Exemple de message de commande sur WhatsApp">
+  <div class="screen">
+    <div class="who"><i>cé</i>{site.name}</div>
+    <div class="bubble">
+      {
+        `Bonjour ${site.name}, je souhaite commander :
+
+• 1 × ${samplePack?.name} = ${formatPrice(samplePack?.price ?? 0)}
+• 1 × ${sampleProduct?.name} (${sampleProduct?.size}) = ${formatPrice(sampleProduct?.price ?? 0)}
+
+Total produits : ${formatPrice(sampleTotal)}
+Paiement à la livraison
+
+Nom : Amira B.
+Gouvernorat : Sfax`
+      }
+    </div>
+    <small>Exemple de commande reçue</small>
+  </div>
+</div>
+
+<style>
+  .phone {
+    width: min(340px, 100%);
+    border-radius: 36px;
+    background: var(--navy);
+    padding: 12px;
+    box-shadow: 0 30px 60px rgba(15, 42, 77, 0.22);
+    transform: perspective(1200px) rotateY(-10deg) rotateX(4deg);
+    position: relative;
+  }
+
+  .screen {
+    border-radius: 26px;
+    background: #e9e2d6;
+    padding: 18px 14px 22px;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .screen .who {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 8px 12px;
+    font-weight: 600;
+    font-size: 14.5px;
+  }
+
+  .screen .who i {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font: 600 13px var(--font-display);
+    font-style: normal;
+  }
+
+  .bubble {
+    align-self: flex-end;
+    max-width: 92%;
+    background: #d6f8c8;
+    border-radius: 14px 4px 14px 14px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    white-space: pre-line;
+    color: #1b2b20;
+  }
+
+  .screen small {
+    text-align: center;
+    color: #554f44;
+    font-size: 13px;
+  }
+
+  @media (max-width: 860px) {
+    .phone {
+      transform: none;
+    }
+  }
+</style>

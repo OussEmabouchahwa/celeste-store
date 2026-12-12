@@ -1,0 +1,99 @@
+---
+// Renders a responsive grid of ProductCards plus an optional "Moins cher en pack" promo tile.
+// Props: products (readonly Product[]), showPromo? (boolean)
+import type { Product } from "../../data/types";
+import { getPacks, getPackSavings } from "../../lib/catalog";
+import { formatPrice, withBase } from "../../lib/format";
+import ProductCard from "./ProductCard.astro";
+
+interface Props {
+  products: readonly Product[];
+  showPromo?: boolean;
+}
+
+const { products, showPromo = true } = Astro.props;
+const maxSavings = Math.max(...getPacks().map(getPackSavings));
+---
+
+<div class="grid" id="grid">
+  {
+    products.map((product, index) => (
+      <ProductCard product={product} index={index} />
+    ))
+  }
+  {
+    showPromo && (
+      <a class="promo" href={withBase("/packs")} data-cat="promo">
+        <b>Moins cher en pack</b>
+        <span>
+          Visage, cheveux ou boucles : jusqu’à {formatPrice(maxSavings)}{" "}
+          d’économie sur la routine complète.
+        </span>
+        <em>Voir les packs</em>
+      </a>
+    )
+  }
+</div>
+
+<script>
+  import { initTilt } from "../../scripts/tilt";
+  initTilt();
+</script>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 28px 24px;
+  }
+
+  .promo {
+    border-radius: 22px;
+    background: var(--navy);
+    color: #fff;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    min-height: 320px;
+  }
+
+  .promo::before {
+    content: "";
+    position: absolute;
+    inset: auto -30% -40% -30%;
+    height: 70%;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgba(92, 198, 193, 0.45),
+      transparent
+    );
+  }
+
+  .promo b {
+    font: 600 30px/1.05 var(--font-display);
+    position: relative;
+  }
+
+  .promo span {
+    position: relative;
+    margin-top: 10px;
+    color: var(--muted-dark);
+  }
+
+  .promo em {
+    position: relative;
+    font-style: normal;
+    color: var(--gold);
+    font-weight: 700;
+    margin-top: 18px;
+  }
+
+  .promo:hover em {
+    text-decoration: underline;
+  }
+</style>

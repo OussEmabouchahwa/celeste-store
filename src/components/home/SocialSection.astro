@@ -1,0 +1,159 @@
+---
+// Renders the "Suivez Céleste" social section with link cards and 6-tile visual gallery from the approved prototype.
+import { Picture } from "astro:assets";
+import { site } from "../../data/site";
+import { getLifestyleImage, getProductImage } from "../../lib/images";
+import SocialLinks from "../layout/SocialLinks.astro";
+
+const igUrl = site.social.instagram;
+const feedItems = [
+  {
+    kind: "lifestyle" as const,
+    key: "femme-cheveux",
+    alt: "Cheveux longs et brillants",
+  },
+  {
+    kind: "product" as const,
+    key: "serum-lissant",
+    alt: "Sérum Lissant Céleste Professional",
+  },
+  { kind: "lifestyle" as const, key: "femme-boucles", alt: "Boucles définies" },
+  {
+    kind: "product" as const,
+    key: "creme-hydratante",
+    alt: "Crème Hydratante Visage",
+  },
+  {
+    kind: "lifestyle" as const,
+    key: "femme-creme",
+    alt: "Routine soin visage",
+  },
+  {
+    kind: "product" as const,
+    key: "spray-curly",
+    alt: "Spray Curly Céleste Professional",
+  },
+];
+---
+
+<section class="sec social" id="suivre">
+  <div class="wrap">
+    <div>
+      <h2>Suivez Céleste</h2>
+      <p class="lead">
+        Routines en vidéo, conseils d’utilisation et offres du moment, sur vos
+        réseaux préférés.
+      </p>
+      <div class="sbtns">
+        <SocialLinks variant="cards" />
+      </div>
+    </div>
+
+    <div class="feed">
+      {
+        feedItems.map((item) => {
+          const meta =
+            item.kind === "lifestyle"
+              ? getLifestyleImage(item.key)
+              : getProductImage(item.key);
+          const content = (
+            <Picture
+              src={meta}
+              formats={["avif", "webp"]}
+              widths={[240, 360]}
+              sizes="(max-width: 860px) 32vw, 220px"
+              alt={item.alt}
+              class={item.kind === "product" ? "p" : ""}
+              loading="lazy"
+            />
+          );
+          return igUrl ? (
+            <a
+              href={igUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${item.alt} sur Instagram`}
+            >
+              {content}
+            </a>
+          ) : (
+            <div class="tile">{content}</div>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .social .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .social .lead {
+    color: var(--muted);
+    margin-top: 12px;
+    max-width: 36ch;
+  }
+
+  .sbtns {
+    margin-top: 28px;
+    max-width: 340px;
+  }
+
+  .feed {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .feed a,
+  .feed .tile {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 18px;
+    overflow: hidden;
+    background: radial-gradient(70% 70% at 50% 80%, #fff, #e3f1f1 60%, #d3e5ec);
+  }
+
+  .feed :global(picture),
+  .feed :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+
+  .feed :global(img.p) {
+    object-fit: contain;
+    padding: 14%;
+    filter: drop-shadow(0 10px 10px rgba(15, 42, 77, 0.18));
+  }
+
+  .feed a:hover :global(img) {
+    transform: scale(1.05);
+  }
+
+  .feed a::after,
+  .feed .tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(15, 42, 77, 0.06);
+    pointer-events: none;
+  }
+
+  @media (max-width: 860px) {
+    .social .wrap {
+      grid-template-columns: 1fr;
+    }
+
+    .sbtns {
+      max-width: none;
+    }
+  }
+</style>
