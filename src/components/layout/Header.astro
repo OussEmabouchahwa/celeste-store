@@ -33,7 +33,7 @@ const navItems = [
       {
         site.whatsapp && (
           <a
-            class="wa-head hide-m"
+            class="wa-head"
             href={`https://wa.me/${site.whatsapp}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -114,6 +114,7 @@ const navItems = [
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-shrink: 0;
   }
   .wa-head {
     display: inline-flex;
@@ -173,13 +174,16 @@ const navItems = [
       transform: scale(1.12);
     }
   }
-  @media (max-width: 900px) {
+  @media (max-width: 1080px) {
     nav.main {
       display: none;
     }
     .actions {
       margin-left: auto;
     }
+  }
+  @media (max-width: 600px) {
+    .wa-head,
     .cartbtn .lbl {
       display: none;
     }

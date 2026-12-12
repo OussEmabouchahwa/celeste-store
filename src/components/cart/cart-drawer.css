@@ -98,8 +98,8 @@
   margin-top: 6px;
 }
 .drawer .qty button {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border: 0;
   background: none;
   display: grid;
@@ -124,7 +124,8 @@
 }
 .drawer .rm {
   display: block;
-  margin: 6px 0 0 auto;
+  margin: 0 0 0 auto;
+  min-height: 44px;
   border: 0;
   background: none;
   color: var(--muted);
@@ -144,4 +145,26 @@
 }
 .drawer .empty .btn {
   margin-top: 22px;
+}
+@media (max-width: 400px) {
+  .drawer .pb {
+    padding: 8px 16px 20px;
+  }
+  .drawer .line {
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .drawer .line .th {
+    width: 52px;
+  }
+}
+/* Landscape phones: a pinned header and footer would leave no room for the form. */
+@media (max-height: 520px) {
+  .drawer .panel {
+    display: block;
+    overflow: auto;
+  }
+  .drawer .pb {
+    overflow: visible;
+  }
 }

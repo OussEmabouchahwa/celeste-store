@@ -96,4 +96,24 @@ const maxSavings = Math.max(...getPacks().map(getPackSavings));
   .promo:hover em {
     text-decoration: underline;
   }
+
+  @media (max-width: 560px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 12px;
+    }
+
+    .promo {
+      min-height: 0;
+      padding: 18px 16px;
+    }
+
+    .promo b {
+      font-size: 22px;
+    }
+
+    .promo span {
+      font-size: 14px;
+    }
+  }
 </style>

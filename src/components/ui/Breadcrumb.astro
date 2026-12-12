@@ -36,7 +36,8 @@ const { items } = Astro.props;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    align-items: center;
+    gap: 0 8px;
     font-size: 14px;
     color: var(--muted);
   }
@@ -53,6 +54,9 @@ const { items } = Astro.props;
   }
 
   .bc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--navy);
     text-decoration: none;
     font-weight: 500;

@@ -28,7 +28,7 @@ const productHref = withBase(`/produits/${product.slug}`);
         src={imageMeta}
         formats={["avif", "webp"]}
         widths={[280, 480]}
-        sizes="(max-width: 600px) 80vw, 280px"
+        sizes="(max-width: 560px) 40vw, 280px"
         alt={`${product.name} Céleste Professional, ${product.size}`}
         loading="lazy"
       />
@@ -163,5 +163,33 @@ const productHref = withBase(`/produits/${product.slug}`);
   .card .sz {
     color: var(--muted);
     font-size: 14px;
+  }
+
+  @media (max-width: 560px) {
+    .pic .tag {
+      top: 8px;
+      left: 8px;
+      font-size: 11.5px;
+      padding: 4px 8px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-top: 12px;
+    }
+
+    .card .d {
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .card .row {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card .row :global(.add) {
+      width: 100%;
+    }
   }
 </style>

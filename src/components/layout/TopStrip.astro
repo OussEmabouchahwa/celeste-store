@@ -88,4 +88,18 @@ import SocialLinks from "./SocialLinks.astro";
       display: none;
     }
   }
+
+  @media (max-width: 400px) {
+    .strip .wrap {
+      gap: 8px;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+
+    .strip svg {
+      display: none;
+    }
+  }
 </style>

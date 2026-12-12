@@ -87,6 +87,17 @@ const year = new Date().getFullYear();
     color: #fff;
     text-underline-offset: 3px;
   }
+  @media (max-width: 820px) {
+    footer ul {
+      gap: 0;
+    }
+    footer li > a,
+    footer .legal a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
   footer .legal {
     width: 100%;
     border-top: 1px solid rgba(255, 255, 255, 0.14);

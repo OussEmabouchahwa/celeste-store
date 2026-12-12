@@ -161,7 +161,7 @@
 .pk-scene .c {
   color: var(--muted);
 }
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
   .pk-photo.big {
     grid-row: auto;
     min-height: 560px;
@@ -170,7 +170,8 @@
     min-height: 460px;
   }
 }
-@media (max-width: 520px) {
+/* Narrow cards: products above the text instead of beside it. */
+@media (max-width: 520px), (min-width: 801px) and (max-width: 1180px) {
   .pk-scene {
     min-height: 420px;
   }
@@ -179,12 +180,14 @@
     right: 8%;
     width: auto;
     top: 5%;
-    bottom: 46%;
+    bottom: 54%;
   }
   .pk-scene h3,
   .pk-scene .c {
     max-width: none;
   }
+}
+@media (max-width: 520px) {
   .pk-photo .mini img {
     height: 80px;
   }
