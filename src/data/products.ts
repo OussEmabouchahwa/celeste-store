@@ -29,7 +29,7 @@ export const products: Product[] = [
     name: "Crème Hydratante Visage",
     category: "visage",
     size: "50 ml",
-    price: 27,
+    price: 23,
     image: "creme-hydratante",
     tag: "Soin quotidien",
     short: "Hydrate et nourrit la peau mixte à grasse au quotidien.",

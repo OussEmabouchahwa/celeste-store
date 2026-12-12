@@ -65,7 +65,7 @@ Sitemap: https://<domain>/sitemap-index.xml
 - ... one line per product, generated
 
 ## Packs
-- [Pack Soin Visage](https://<domain>/packs/pack-soin-visage): gel nettoyant + crème hydratante. 45 DT au lieu de 54 DT.
+- [Pack Soin Visage](https://<domain>/packs/pack-soin-visage): gel nettoyant + crème hydratante. 45 DT au lieu de 50 DT.
 - ...
 
 ## Commander
