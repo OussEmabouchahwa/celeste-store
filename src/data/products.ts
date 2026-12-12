@@ -96,7 +96,7 @@ export const products: Product[] = [
     name: "Shampooing Curly",
     category: "boucles",
     size: "360 ml", // TODO(owner): vérifier le volume réel (étiquette 360 ml et 6.8 fl oz)
-    price: 17,
+    price: 20,
     image: "shampooing-curly",
     tag: "Cheveux bouclés",
     short: "Nettoie en douceur, hydrate et facilite le démêlage.",
@@ -119,7 +119,7 @@ export const products: Product[] = [
     name: "Spray Curly",
     category: "boucles",
     size: "200 ml",
-    price: 19,
+    price: 18,
     image: "spray-curly",
     tag: "Sans rinçage",
     short:

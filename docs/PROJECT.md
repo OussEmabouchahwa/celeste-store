@@ -22,8 +22,8 @@ Prices are proposals agreed with the owner; keep them in data so they are easy t
 | creme-hydratante | Crème Hydratante Visage | visage | 50 ml | 23 | Hydrate et nourrit la peau mixte à grasse au quotidien. | Vitamines E et B3 · Riche en glycérine · Pour peau mixte à grasse |
 | serum-lissant | Sérum Lissant | cheveux | 60 ml | 22 | Lisse, fait briller et protège la fibre de la chaleur. | À la vitamine E · Protection thermique · Tous types de cheveux · Sans rinçage |
 | creme-coiffante | Crème Coiffante | cheveux | 150 ml | 22 | Coiffe avec une tenue naturelle et calme les frisottis. | Tenue naturelle · Anti-frisottis · Souplesse et brillance |
-| shampooing-curly | Shampooing Curly | boucles | 360 ml `TODO(owner)` | 17 | Nettoie en douceur, hydrate et facilite le démêlage. | Redessine les boucles · Démêlage facilité · Sans sulfate ni paraben |
-| spray-curly | Spray Curly | boucles | 200 ml | 19 | Réveille et sublime la forme naturelle des boucles entre deux lavages. | Soin sans rinçage · Ravive les boucles · Sans sulfate ni paraben |
+| shampooing-curly | Shampooing Curly | boucles | 360 ml `TODO(owner)` | 20 | Nettoie en douceur, hydrate et facilite le démêlage. | Redessine les boucles · Démêlage facilité · Sans sulfate ni paraben |
+| spray-curly | Spray Curly | boucles | 200 ml | 18 | Réveille et sublime la forme naturelle des boucles entre deux lavages. | Soin sans rinçage · Ravive les boucles · Sans sulfate ni paraben |
 | creme-boucle | Crème Bouclante | boucles | 200 ml | 24 | Définit et maintient les boucles, à l'huile de ricin. | À l'huile de ricin · Définit les boucles · Maintient la forme |
 
 Coming soon (show as "Bientôt", not buyable): Mousse Nettoyante Visage, will join the face pack.
