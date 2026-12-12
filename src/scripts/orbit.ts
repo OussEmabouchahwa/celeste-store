@@ -145,12 +145,15 @@ export function initOrbit(): void {
     rot = target;
     render();
   });
-  window.addEventListener("pointerup", () => {
+  const endDrag = (): void => {
     if (dragStartX === null) return;
     dragStartX = null;
     stage.classList.remove("drag");
     go(Math.round(target / STEP) * STEP);
-  });
+  };
+  window.addEventListener("pointerup", endDrag);
+  // Touch scrolling over the stage ends the gesture with pointercancel.
+  window.addEventListener("pointercancel", endDrag);
   stage.addEventListener("click", (event) => {
     const orb = (
       event.target as HTMLElement | null

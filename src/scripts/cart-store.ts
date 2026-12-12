@@ -98,7 +98,10 @@ export function addToCart(slug: string, triggerEl?: HTMLElement | null): void {
 
   showToast(`${item.name} ajouté`);
 
-  if (triggerEl && triggerEl.classList.contains("add")) {
+  if (
+    triggerEl?.classList.contains("add") &&
+    !triggerEl.classList.contains("ok")
+  ) {
     const original = triggerEl.innerHTML;
     triggerEl.classList.add("ok");
     triggerEl.textContent = "Ajouté";

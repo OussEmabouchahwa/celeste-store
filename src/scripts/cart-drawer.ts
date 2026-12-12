@@ -173,7 +173,11 @@ export function initCartDrawer(): void {
   });
 
   trapDrawerFocus(panel, closeCart, () => drawer.classList.contains("open"));
-  document.addEventListener("cart:change", render);
+  document.addEventListener("cart:change", () => {
+    // The "done" view links to the previous order, so any cart change makes it stale.
+    doneState = false;
+    render();
+  });
   initCartClicks();
   render();
 }

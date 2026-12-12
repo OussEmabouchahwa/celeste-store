@@ -1,7 +1,7 @@
 import { site } from "../data/site";
 import type { Pack, Product } from "../data/types";
 import { getPackItems } from "./catalog";
-import { absoluteUrl } from "./format";
+import { absoluteUrl, withBase } from "./format";
 
 export interface BreadcrumbItem {
   name: string;
@@ -23,7 +23,7 @@ export function organizationJsonLd(
     "@context": "https://schema.org",
     "@type": "Organization",
     name: site.name,
-    url: baseSiteUrl,
+    url: absoluteUrl(baseSiteUrl, withBase("/")),
   };
   if (sameAs.length > 0) {
     org.sameAs = sameAs;
@@ -46,7 +46,7 @@ export function webSiteJsonLd(baseSiteUrl: string): Record<string, unknown> {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: site.name,
-    url: baseSiteUrl,
+    url: absoluteUrl(baseSiteUrl, withBase("/")),
     inLanguage: site.locale,
   };
 }
@@ -99,7 +99,7 @@ export function packJsonLd(
     isRelatedTo: items.map((item) => ({
       "@type": "Product",
       name: item.name,
-      url: absoluteUrl(baseSiteUrl, `/produits/${item.slug}`),
+      url: absoluteUrl(baseSiteUrl, withBase(`/produits/${item.slug}`)),
     })),
     offers: {
       "@type": "Offer",
@@ -138,7 +138,7 @@ export function breadcrumbJsonLd(
       "@type": "ListItem",
       position: idx + 1,
       name: item.name,
-      item: absoluteUrl(baseSiteUrl, item.path),
+      item: absoluteUrl(baseSiteUrl, withBase(item.path)),
     })),
   };
 }
