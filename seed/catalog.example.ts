@@ -3,7 +3,7 @@ import type { Product, Pack } from "./types";
 
 export const products: Product[] = [
   { slug: "gel-nettoyant", name: "Gel Nettoyant Visage", category: "visage", size: "200 ml", price: 27, image: "gel-nettoyant",
-    tag: "Peau mixte à grasse", short: "Purifie et matifie la peau mixte à grasse, en douceur.",
+    tag: "Tous types de peau", short: "Purifie et matifie tous les types de peau, en douceur.",
     points: ["pH physiologique 5,5", "À l'acide lactique", "Sans sulfate ni paraben"] },
   { slug: "creme-hydratante", name: "Crème Hydratante Visage", category: "visage", size: "50 ml", price: 23, image: "creme-hydratante",
     tag: "Soin quotidien", short: "Hydrate et nourrit la peau mixte à grasse au quotidien.",
@@ -14,7 +14,7 @@ export const products: Product[] = [
   { slug: "creme-coiffante", name: "Crème Coiffante", category: "cheveux", size: "150 ml", price: 22, image: "creme-coiffante", wide: true,
     tag: "Styling cream", short: "Coiffe avec une tenue naturelle et calme les frisottis.",
     points: ["Tenue naturelle", "Anti-frisottis", "Souplesse et brillance"] },
-  { slug: "shampooing-curly", name: "Shampooing Curly", category: "boucles", size: "360 ml", price: 20, image: "shampooing-curly",
+  { slug: "shampooing-curly", name: "Shampooing Curly", category: "boucles", size: "300 ml", price: 20, image: "shampooing-curly",
     tag: "Cheveux bouclés", short: "Nettoie en douceur, hydrate et facilite le démêlage.",
     points: ["Redessine les boucles", "Démêlage facilité", "Sans sulfate ni paraben"] },
   { slug: "spray-curly", name: "Spray Curly", category: "boucles", size: "200 ml", price: 18, image: "spray-curly",

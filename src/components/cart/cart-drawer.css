@@ -124,14 +124,15 @@
 }
 .drawer .rm {
   display: block;
-  margin: 0 0 0 auto;
+  margin: 6px 0 0 auto;
   min-height: 44px;
   border: 0;
-  background: none;
-  color: var(--muted);
-  font-size: 13px;
-  text-decoration: underline;
-  padding: 4px 0;
+  border-radius: 999px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0 14px;
 }
 .drawer .empty {
   text-align: center;

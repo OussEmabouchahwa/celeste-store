@@ -61,7 +61,7 @@ Sitemap: https://<domain>/sitemap-index.xml
 > Marque tunisienne de soins visage et cheveux, fabriqués et vendus directement par la marque. Commande via WhatsApp, paiement à la livraison partout en Tunisie.
 
 ## Produits
-- [Gel Nettoyant Visage 200 ml](https://<domain>/produits/gel-nettoyant): peau mixte à grasse, pH 5,5, acide lactique. 27 DT.
+- [Gel Nettoyant Visage 200 ml](https://<domain>/produits/gel-nettoyant): tous types de peau, pH 5,5, acide lactique. 27 DT.
 - ... one line per product, generated
 
 ## Packs

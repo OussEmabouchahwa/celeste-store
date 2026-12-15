@@ -18,11 +18,11 @@ Prices are proposals agreed with the owner; keep them in data so they are easy t
 
 | slug | name | category | size | price (TND) | short description | allowed points |
 |---|---|---|---|---|---|---|
-| gel-nettoyant | Gel Nettoyant Visage | visage | 200 ml | 27 | Purifie et matifie la peau mixte à grasse, en douceur. | pH physiologique 5,5 · À l'acide lactique · Sans sulfate ni paraben |
+| gel-nettoyant | Gel Nettoyant Visage | visage | 200 ml | 27 | Purifie et matifie tous les types de peau, en douceur. | pH physiologique 5,5 · À l'acide lactique · Sans sulfate ni paraben |
 | creme-hydratante | Crème Hydratante Visage | visage | 50 ml | 23 | Hydrate et nourrit la peau mixte à grasse au quotidien. | Vitamines E et B3 · Riche en glycérine · Pour peau mixte à grasse |
 | serum-lissant | Sérum Lissant | cheveux | 60 ml | 22 | Lisse, fait briller et protège la fibre de la chaleur. | À la vitamine E · Protection thermique · Tous types de cheveux · Sans rinçage |
 | creme-coiffante | Crème Coiffante | cheveux | 150 ml | 22 | Coiffe avec une tenue naturelle et calme les frisottis. | Tenue naturelle · Anti-frisottis · Souplesse et brillance |
-| shampooing-curly | Shampooing Curly | boucles | 360 ml `TODO(owner)` | 20 | Nettoie en douceur, hydrate et facilite le démêlage. | Redessine les boucles · Démêlage facilité · Sans sulfate ni paraben |
+| shampooing-curly | Shampooing Curly | boucles | 300 ml | 20 | Nettoie en douceur, hydrate et facilite le démêlage. | Redessine les boucles · Démêlage facilité · Sans sulfate ni paraben |
 | spray-curly | Spray Curly | boucles | 200 ml | 18 | Réveille et sublime la forme naturelle des boucles entre deux lavages. | Soin sans rinçage · Ravive les boucles · Sans sulfate ni paraben |
 | creme-boucle | Crème Bouclante | boucles | 200 ml | 24 | Définit et maintient les boucles, à l'huile de ricin. | À l'huile de ricin · Définit les boucles · Maintient la forme |
 
@@ -42,7 +42,7 @@ Old price = sum of item prices, computed in code, never typed by hand.
 
 - Allowed: only the points in the tables above.
 - Forbidden: "hypoallergénique" (no proof yet), "sans silicone" on the sérum (label lists cyclopentasiloxane and dimethiconol), any medical claim, "n°1", "meilleur", fake reviews or star ratings.
-- Known label issues for the owner: sérum label says "0% silicone" but lists silicones; shampooing label says 360 ml and 6.8 fl oz (≈ 200 ml).
+- Known label issues for the owner: sérum label says "0% silicone" but lists silicones; shampooing label says 360 ml and 6.8 fl oz (owner confirmed 300 ml); gel label says "peau mixte à grasse" (owner wants "tous types de peau").
 
 ## Contact and social (`TODO(owner)` values stay empty, components hide them)
 

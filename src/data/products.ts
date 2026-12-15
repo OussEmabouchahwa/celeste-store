@@ -8,9 +8,9 @@ export const products: Product[] = [
     size: "200 ml",
     price: 27,
     image: "gel-nettoyant",
-    tag: "Peau mixte à grasse",
-    short: "Purifie et matifie la peau mixte à grasse, en douceur.",
-    forWho: "Peau mixte à grasse",
+    tag: "Tous types de peau",
+    short: "Purifie et matifie tous les types de peau, en douceur.",
+    forWho: "Tous types de peau",
     description:
       "Formulé à un pH physiologique de 5,5 et enrichi à l'acide lactique, ce gel nettoyant visage nettoie les pores en douceur sans agresser ni dessécher l'épiderme. Sans sulfate ni paraben, il aide à réguler l'excès de sébum et laisse la peau nette et mate dès le rinçage.",
     points: [
@@ -95,7 +95,7 @@ export const products: Product[] = [
     slug: "shampooing-curly",
     name: "Shampooing Curly",
     category: "boucles",
-    size: "360 ml", // TODO(owner): vérifier le volume réel (étiquette 360 ml et 6.8 fl oz)
+    size: "300 ml",
     price: 20,
     image: "shampooing-curly",
     tag: "Cheveux bouclés",
