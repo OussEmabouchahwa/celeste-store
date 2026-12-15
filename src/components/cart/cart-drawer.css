@@ -123,16 +123,22 @@
   text-align: right;
 }
 .drawer .rm {
-  display: block;
-  margin: 6px 0 0 auto;
-  min-height: 44px;
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
   border: 0;
   border-radius: 999px;
   background: var(--danger);
   color: #fff;
-  font-size: 14px;
-  font-weight: 600;
-  padding: 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.drawer .rm svg {
+  width: 20px;
+  height: 20px;
 }
 .drawer .empty {
   text-align: center;

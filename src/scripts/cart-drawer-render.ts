@@ -21,6 +21,8 @@ const MINUS_ICON =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/></svg>';
 const PLUS_ICON =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const TRASH_ICON =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/></svg>';
 const WA_ICON = '<svg aria-hidden="true"><use href="#i-wa"/></svg>';
 
 export function renderEmptyBody(productsHref: string): string {
@@ -51,8 +53,8 @@ export function renderCartBody(
       </div>
       <div>
         <div class="t">${dt(item.price * qty)}</div>
-        <button type="button" class="rm" data-rm="${esc(item.slug)}">Retirer</button>
       </div>
+      <button type="button" class="rm" data-rm="${esc(item.slug)}" aria-label="Retirer ${esc(item.name)} du panier">${TRASH_ICON}Retirer du panier</button>
     </div>`,
     )
     .join("");
