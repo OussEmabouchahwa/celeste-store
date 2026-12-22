@@ -30,6 +30,6 @@ export const packs: Pack[] = [
     photo: "femme-creme", short: "Nettoyer, puis hydrater : la routine visage en deux gestes." },
   { slug: "duo-cheveux", name: "Duo Cheveux", items: ["serum-lissant", "creme-coiffante"], price: 39,
     photo: null, short: "Coiffer, discipliner et faire briller." },
-  { slug: "pack-boucles", name: "Pack Boucles", items: ["shampooing-curly", "spray-curly", "creme-boucle"], price: 49,
+  { slug: "pack-boucles", name: "Pack Boucles", items: ["shampooing-curly", "spray-curly", "creme-boucle"], price: 45,
     photo: "femme-boucles", short: "Laver, raviver et définir les boucles." },
 ];

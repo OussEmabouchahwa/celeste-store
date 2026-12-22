@@ -8,8 +8,8 @@ export const site: SiteConfig = {
   locale: "fr-TN",
   description:
     "Soins visage et cheveux fabriqués et vendus directement par la marque. Commande sur WhatsApp, paiement à la livraison partout en Tunisie.",
-  whatsapp: "21653106229",
-  phone: "+216 53 106 229",
+  whatsapp: "21628472801",
+  phone: "+216 28 472 801",
   email: "",
   city: "",
   address: "",

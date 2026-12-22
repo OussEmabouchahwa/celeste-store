@@ -46,8 +46,8 @@ Old price = sum of item prices, computed in code, never typed by hand.
 
 ## Contact and social (`TODO(owner)` values stay empty, components hide them)
 
-- WhatsApp: 21653106229
-- Phone: +216 53 106 229
+- WhatsApp: 21628472801
+- Phone: +216 28 472 801
 - Email: `TODO(owner)`
 - Instagram: https://www.instagram.com/celeste.professional/
 - Facebook: https://www.facebook.com/profile.php?id=61597368543668
