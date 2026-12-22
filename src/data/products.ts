@@ -32,14 +32,14 @@ export const products: Product[] = [
     price: 23,
     image: "creme-hydratante",
     tag: "Soin quotidien",
-    short: "Hydrate et nourrit la peau mixte à grasse au quotidien.",
-    forWho: "Peau mixte à grasse",
+    short: "Hydrate et nourrit tous types de peau au quotidien.",
+    forWho: "Tous types de peau",
     description:
-      "Conçue pour hydrater et nourrir la peau mixte à grasse sans sensation grasse, cette crème quotidienne associe vitamines E et B3 à une texture riche en glycérine. Elle maintient la souplesse cutanée toute la journée et complète idéalement le nettoyage.",
+      "Conçue pour hydrater et nourrir tous types de peau sans sensation grasse, cette crème quotidienne associe vitamines E et B3 à une texture riche en glycérine. Elle maintient la souplesse cutanée toute la journée et complète idéalement le nettoyage.",
     points: [
       "Vitamines E et B3",
       "Riche en glycérine",
-      "Pour peau mixte à grasse",
+      "Pour tous types de peau",
     ],
     usage: [
       "Prélevez une petite quantité sur peau propre et sèche, matin et soir.",

@@ -54,6 +54,8 @@
 }
 .pk-photo {
   color: #fff;
+  background: #0a1d38;
+  container-type: inline-size;
 }
 .pk-photo.big {
   grid-row: span 2;
@@ -114,11 +116,11 @@
   padding: 12px 14px 10px;
 }
 .pk-photo .mini img {
-  height: 110px;
+  height: 150px;
   width: auto;
 }
 .pk-photo:not(.big) .mini img {
-  height: 72px;
+  height: 104px;
 }
 .pk-scene {
   background: radial-gradient(
@@ -189,6 +191,6 @@
 }
 @media (max-width: 520px) {
   .pk-photo .mini img {
-    height: 80px;
+    height: 96px;
   }
 }

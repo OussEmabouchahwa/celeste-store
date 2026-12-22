@@ -10,6 +10,7 @@ import sprayCurly from "../assets/images/products/spray-curly.webp";
 import femmeBoucles from "../assets/images/lifestyle/femme-boucles.webp";
 import femmeCheveux from "../assets/images/lifestyle/femme-cheveux.webp";
 import femmeCreme from "../assets/images/lifestyle/femme-creme.webp";
+import femmeDuo from "../assets/images/lifestyle/femme-duo.webp";
 
 const productImages: Record<string, ImageMetadata> = {
   "creme-boucle": cremeBoucle,
@@ -25,6 +26,7 @@ const lifestyleImages: Record<string, ImageMetadata> = {
   "femme-boucles": femmeBoucles,
   "femme-cheveux": femmeCheveux,
   "femme-creme": femmeCreme,
+  "femme-duo": femmeDuo,
 };
 
 export function getProductImage(name: string): ImageMetadata {

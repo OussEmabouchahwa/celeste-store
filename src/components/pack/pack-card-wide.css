@@ -1,0 +1,25 @@
+/* Wide photo cards: the portrait sits on the side at a modest size instead of being stretched (and blurred) across the whole card. */
+@container (min-width: 700px) {
+  .pk-photo picture:first-child {
+    inset: 0 0 0 auto;
+    width: 44%;
+  }
+  .pk-photo img.bg,
+  .pk-photo:not(.big) img.bg {
+    object-position: 50% 20%;
+  }
+  .pk-photo::before,
+  .pk-photo:not(.big)::before {
+    background: linear-gradient(90deg, #0a1d38 52%, rgba(10, 29, 56, 0) 70%);
+  }
+  .pk-photo h3,
+  .pk-photo .c,
+  .pk-photo .row {
+    max-width: 52%;
+  }
+  .pk-photo .mini {
+    right: auto;
+    left: 32px;
+    top: 32px;
+  }
+}
