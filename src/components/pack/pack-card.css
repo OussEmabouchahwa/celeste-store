@@ -193,4 +193,7 @@
   .pk-photo .mini img {
     height: 96px;
   }
+  .pk-photo:not(.big) .mini img {
+    height: 56px;
+  }
 }
