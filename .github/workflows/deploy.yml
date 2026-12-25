@@ -29,8 +29,8 @@ jobs:
         run: npm ci
       - name: Build static site
         env:
-          ASTRO_SITE: https://oussemabouchahwa.github.io
-          ASTRO_BASE: /celeste-store/
+          ASTRO_SITE: https://celeste-pro.tn
+          ASTRO_BASE: /
         run: npm run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -33,12 +33,12 @@ Tick tasks in order. After each task add one line to the Log. Any agent can cont
 - [ ] Test on a small Android screen (320–360 px) and iPhone Safari.
 
 ## Phase 6 — Launch
-- [ ] Fill remaining owner data (`email`, `city`, `address`, `hours`, real `domain`, `deliveryFee`, SVG `logo`).
-- [ ] Deploy (GitHub Pages workflow added, or Netlify / Vercel / Cloudflare Pages), connect the domain, submit the sitemap in Search Console.
+- [ ] Fill remaining owner data (`email`, `city`, `address`, `hours`, `deliveryFee`, SVG `logo`).
+- [x] Deploy with the GitHub Pages workflow and connect the domain (`celeste-pro.tn`, registered at OVHcloud).
+- [ ] Submit `https://celeste-pro.tn/sitemap-index.xml` in Search Console.
 
 ## Questions for the owner
 - Email, city/address, opening hours (if any).
-- Production domain name (currently placeholder `https://celeste-professional.tn`).
 - Delivery fee and delivery time; return / exchange policy.
 - Real logo (SVG).
 - Shampooing Curly: owner confirmed 300 ml, label photo still reads 360 ml. Gel: site says "tous types de peau", label says "peau mixte à grasse".
@@ -57,3 +57,4 @@ Tick tasks in order. After each task add one line to the Log. Any agent can cont
 - 2026-12-20 · Claude Code · Owner changes: Crème Hydratante Visage and Pack Soin Visage now "tous types de peau" (data, à-propos, PROJECT.md); Pack Boucles 49 → 45 DT (data, docs, OG image); the 3 lifestyle photos replaced by crops of the owner's new curly-haired model sheet (upscaled from ~180 px wide cells, soft on the wide pack card: a full-resolution photo is needed). Not committed or pushed, at the owner's request.
 - 2026-12-20 · Claude Code · Owner feedback: Duo Cheveux gets a lifestyle photo (femme-duo); wide pack cards show the portrait on the side (container query, pack-card-wide.css) instead of a blurry full-bleed crop; pack product thumbnails larger; hero portrait recentred. Canva 4x upscale needs a paid plan, so crops are still Lanczos-enlarged. celeste-pro.tn does not resolve yet (NXDOMAIN): do not push the uncommitted deploy.yml/site.ts/CNAME domain switch until the domain is registered and its DNS points to GitHub Pages. Nothing committed or pushed.
 - 2026-12-22 · Claude Code · Lifestyle photos replaced by the owner's 4 full-size images (928×1152: hero, 3 packs), alt texts updated, smaller thumbnails on phone pack cards. The small print on the bottles in these generated photos is garbled: ask the owner for real product shots. Domain switch (deploy.yml, site.ts url, public/CNAME) still local only, waiting for the .tn registration.
+- 2026-12-25 · Claude (chat) · Domain switch published: celeste-pro.tn was registered on 25 Dec, so deploy.yml now builds for `https://celeste-pro.tn` with base `/`, `site.url` updated, `public/CNAME` added. DNS at OVHcloud: 4 A records and `www` CNAME to GitHub Pages were already there; the AAAA record still pointed to OVH's free hosting (it would have blocked the HTTPS certificate) and now points to GitHub Pages. The custom domain itself is set in Settings > Pages (with an Actions deploy GitHub ignores the CNAME file). Do not follow OVH's email asking for A 188.165.53.185: that is for OVH hosting, not used here. Next: check "Enforce HTTPS" is ticked in Settings > Pages, submit the sitemap in Search Console.

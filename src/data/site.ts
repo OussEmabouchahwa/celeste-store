@@ -1,10 +1,10 @@
 import type { SiteConfig } from "./types";
 
 // Empty values are hidden automatically by the UI.
-// TODO(owner): fill remaining empty fields (email, city, address, hours, deliveryFee, real domain).
+// TODO(owner): fill remaining empty fields (email, city, address, hours, deliveryFee).
 export const site: SiteConfig = {
   name: "Céleste Professional",
-  url: "https://celeste-professional.tn", // TODO(owner): real production domain
+  url: "https://celeste-pro.tn",
   locale: "fr-TN",
   description:
     "Soins visage et cheveux fabriqués et vendus directement par la marque. Commande sur WhatsApp, paiement à la livraison partout en Tunisie.",

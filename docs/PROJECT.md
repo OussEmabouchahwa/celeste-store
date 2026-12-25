@@ -53,7 +53,7 @@ Old price = sum of item prices, computed in code, never typed by hand.
 - Facebook: https://www.facebook.com/profile.php?id=61597368543668
 - TikTok: https://www.tiktok.com/@cleste.profession
 - City / address (optional), opening hours (optional): `TODO(owner)`
-- Domain (for canonical, sitemap, Open Graph): `TODO(owner)`, use `https://celeste-professional.tn` as a placeholder in `site.ts`.
+- Domain (for canonical, sitemap, Open Graph): `https://celeste-pro.tn` (registered at OVHcloud on 2026-12-25, renewal due 2027-12-25).
 
 ## Order message (WhatsApp)
 
